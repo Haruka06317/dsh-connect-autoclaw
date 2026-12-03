@@ -1,0 +1,40 @@
+# 更新日志
+
+## 未发布（0.2.0 工作副本）
+
+- 新增积分显示位置切换：输入框内徽章（默认）或输入框下方 dock 药丸（`creditsPosition`，`input`/`below`），两处互斥显示，`showComposerCredits` 仍是总开关。
+- 设置页新增「添加账号」入口：提示先在 AutoClaw 客户端登录，点击后强制重扫本机登录态；不引入签到/OAuth/密钥导出。
+- 模型表格逐行右侧新增「测速」按钮：原生确认对话框展示费用提示（倍率未知时明示），确认后发送单模型真实测试，行内显示耗时回执，对话框内展示回复；沿用 `TEST_BUSY` 并发互斥。移除独立的「测试单个模型」区块。
+- UI 精简：去掉页面重复描述、账号错误重复列表、扫描时间/刷新间隔冗余读数、模型 ID 副行与逐行上下文默认值提示；积分明细折叠收纳；整体间距与控件密度收紧，样式仍全部使用 `--dsw-*` 变量。
+- locale ui 键 99 → 105（zh/en 同步）；离线回归 161 → 164 项。
+
+### 按 DSH provider 规范重整 Host 契约
+
+- 补 `registerModelDiscovery`，模型发现只接受「一次性草稿凭据 + 固定 AutoClaw 端点」，不用存档凭据、不写设置；`maxTokens` 在发现结果里封顶 32768。
+- 三项注册（Adapter / Directory / Discovery）放进同一 try，任一步失败按逆序释放已拿到的 handle；释放改走 `ctx.effect(() => () => …)`。
+- `prepareCall` 快照冻结：模型元数据、账号池、换号开关与目录代次在一次调用内绑定，配置在 prepare 与 dispatch 之间变化不会被拆成两半。
+- `Config` 改 `.volatile()` 并接 `loader/volatile-update`：改设置只重建目录，不重挂插件；改本机数据目录会清空扫描与目录缓存并重新扫描。
+- `defaultMaxTokens` 自己封顶（32768，且不越过「窗口 − 65536」的压缩余量），不再把上游 393216 直接当默认输出。
+- 失败统一转成宿主 `LlmError`（用宿主导出的 `LLM_FAILURE_CODES` 判定内置码，自定义码走 `fromFailure`）。
+- 出站请求的 `User-Agent` 改为「AutoClaw 客户端 UA + DSH 归因 token」多产品格式（RFC 9110），归因 token 取自宿主 `userAgent()`。
+- 目录语义改回 DSH 的「建议」：目录外的模型仍可路由，只按显式关闭项拒绝；目录内的模型才声明图片/窗口能力。
+- 目录接口不再回显上游错误正文（避免令牌进入错误消息），并支持注入 fetcher 以便本地模拟网关验收。
+- 配置 schema 加边界：模型 ID 数组 ≤200 条、上下文覆盖 ≤200 项。
+- `files` 白名单移除 `docs/`、`scripts/`、`tests/`；补 `dsh-client-locale` 注入顺序与 `@deepseek-ai/dsh-llm` 可选 peer。
+- 修复空客户端 UA 会拼出前导空格、产生非法请求头值的缺陷（由新增归因测试捕获）。
+- 新增 `provider-contract` 回归；离线回归 164 → 211 项。
+- 新增 `tests/client-render.test.mjs`：自带钩子运行时递归执行所有已注册组件（含嵌套子组件），补掉「组件从未被调用」的盲区；离线回归 211 → 221 项。
+- 新增 `tests/attribution.test.mjs`：钉住「客户端 UA + DSH 归因 token」的合并策略；离线回归 221 → 228 项。
+- 新增 `scripts/probe-host.mjs` 二级验收：把插件挂到真实 `@deepseek-ai/dsh-llm` 服务上，验证三项注册可见、`DUPLICATE_ADAPTER` / `DUPLICATE_DISCOVERY` 码正确、离线失败以结构化 `AUTH` 抵达宿主、dispose 后全部撤销；`npm run verify` 现在串起 check → 228 项测试 → 10 项宿主探针。
+
+## 0.2.0 — 2026-12-01
+
+- 重做 AutoClaw 连接卡和双语资源，增加账号、模型、图片输入、上下文与刷新偏好管理。
+- 新增本机账号池及首输出前的鉴权/限流换号；隔离账号的积分、目录和错误状态。
+- 修复推理令牌缓存未接线，原生工具结果、附件图片与文件引用序列化。
+- 修复 SSE 帧边界、交错块生命周期、工具分片、取消、总超时和结构化错误。
+- 新增当前 DSH 鉴权保护的管理 API，以及共用操作的 autoclaw_manage 工具。
+- 新增模型目录变化通知、配置保存结果反馈、单模型显式测试和并发测试互斥。
+- 补齐图标、locale、许可、来源、发布检查及离线回归测试。
+
+本版未增加尚无已验证 AutoClaw 请求契约的签到或 OAuth 流程。

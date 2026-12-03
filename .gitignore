@@ -1,0 +1,7 @@
+node_modules/
+probe/
+*.log
+.DS_Store
+
+# 构建产物：npm pack 生成的 tarball 由 CI 或本地按需生成，不进版本库
+*.tgz
