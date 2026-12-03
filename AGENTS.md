@@ -57,17 +57,31 @@ DSH provider 插件：把 AutoClaw 桌面应用的已登录账号接成 DSH 模�
 ## 测试（`--test-isolation=none` 不能省）
 
 ```bash
-node --test --test-isolation=none tests/*.test.mjs   # 228 项
+node --test --test-isolation=none tests/*.test.mjs   # 236 项
 node scripts/check.mjs
 node scripts/probe-host.mjs                          # 真实宿主服务探针，10 项
 ```
 
-测试文件：`unit` / `runtime` / `protocol-regression` / `client-contract` / `client-render` / `catalog-race` / `adapter-contract` / `integration-regression` / `stream-lifecycle` / `provider-contract` / `attribution`。
+测试文件：`unit` / `runtime` / `protocol-regression` / `client-contract` / `client-render` / `catalog-race` / `adapter-contract` / `integration-regression` / `stream-lifecycle` / `provider-contract` / `attribution` / `e2e-upstream`。
 
 - `provider-contract`：模型发现的凭据/端点守卫与 `maxTokens` 封顶、三件注册的失败回滚、`defaultMaxTokens` 上限、`prepareCall` 快照隔离、volatile 配置热更新。
 - `client-render`：自带钩子运行时**真正执行**每个已注册组件（含嵌套子组件），补掉「组件从未被调用」的盲区；它不是 DOM 渲染器，不验证视觉与 CSS。
 - `attribution`：钉住「客户端 UA + DSH 归因 token」的合并策略，任一侧丢失即变红。
+- `e2e-upstream`：起一个只监听 `127.0.0.1` 的假上游（`scripts/fake-upstream.mjs`），经**真实 HTTP + 真实 SSE** 验证目录/钱包/流式/拆帧工具调用/负向错误。假上游故意复刻真实上游的坑：带 `max_tokens` 回 406、`messages[0]` 必须是 persona、业务面与推理面用不同鉴权头。
 - `scripts/probe-host.mjs`：把插件挂到**真实** `@deepseek-ai/dsh-llm` 服务上，验证三项注册可见、重复检测码正确、离线失败以结构化 AUTH 抵达宿主、dispose 后全部撤销。它用空临时目录，**不读真实凭据、不联网**。
+
+### 隔离实跑（复跑方式）
+
+```powershell
+# 1) 假上游（只监听 loopback）
+node scripts/fake-upstream.mjs --serve 18099 --any-token
+# 2) 全新 DSH_HOME 里装本地包，把默认模型指到 autoclaw，再跑一次会话
+$env:DSH_HOME='<临时目录>\home'; $env:AUTOCLAW_API_BASE='http://127.0.0.1:18099'
+dsh plugin --profile headless add "file:<本目录绝对路径>"
+dsh headless "read token.txt and answer with its content"
+```
+
+`AUTOCLAW_API_BASE` **只接受 loopback**（`127.0.0.1` / `localhost` / `[::1]`），其它地址一律忽略——它不是可配置上游，而是验证钩子；放开就等于给「把真实令牌发往任意服务器」留了口子。
 
 ## 不要做的事
 

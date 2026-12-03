@@ -9,6 +9,7 @@
  */
 
 import { API_BASE, FALLBACK_MODELS, INFER_PATH, MODEL_CONFIG_PATH, PROVIDER_ID, ERROR_CODES } from './product.js'
+import { apiBase } from './endpoint.js'
 import { buildHeaders, isWafBlock } from './headers.js'
 import { AUTOCLAW_PERSONA } from './persona.js'
 
@@ -33,7 +34,7 @@ export function parseModelConfig(raw) {
 /** 拉模型目录。业务鉴权（`Authorization`），和推理用的头不一样。 */
 export async function fetchModelConfig(token, options = {}) {
 	const fetcher = options.fetcher ?? globalThis.fetch
-	const res = await fetcher(API_BASE + MODEL_CONFIG_PATH, {
+	const res = await fetcher(apiBase(API_BASE) + MODEL_CONFIG_PATH, {
 		method: 'GET',
 		headers: buildHeaders({ token, kind: 'business', cookie: options.cookie }),
 		signal: options.signal ? AbortSignal.any([options.signal, AbortSignal.timeout(15000)]) : AbortSignal.timeout(15000)
@@ -126,7 +127,7 @@ export async function chatCompletion({ token, model, messages, maxTokens, temper
 	for (let attempt = 1; attempt <= attempts; attempt++) {
 		let res
 		try {
-			res = await fetch(API_BASE + INFER_PATH, {
+			res = await fetch(apiBase(API_BASE) + INFER_PATH, {
 				method: 'POST',
 				headers: buildHeaders({ token, kind: 'inference', model, cookie: jar || undefined }),
 				body: JSON.stringify({

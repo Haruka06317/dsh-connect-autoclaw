@@ -4,6 +4,7 @@ import { fetchModelConfig } from './src/adapter.js'
 import { asLlmError } from './src/llm-error.js'
 import { tryDshLlm } from './src/dsh-peer.js'
 import { API_BASE, PROVIDER_ID, PROVIDER_NAME } from './src/product.js'
+import { apiBase } from './src/endpoint.js'
 export { Config } from './src/settings.js'
 export { AutoClawRuntime, createHttpAdapter }
 export const name = 'connect-autoclaw'
@@ -86,7 +87,7 @@ export async function discoverDraftModels(request, signal, { fetcher } = {}) {
   if (request.baseURL) {
     let origin
     try { origin = new URL(request.baseURL).origin } catch { throw asLlmError(Object.assign(new Error('AutoClaw 模型发现地址无效。'), {code:'INVALID_DISCOVERY'})) }
-    if (origin !== new URL(API_BASE).origin) {
+    if (origin !== new URL(apiBase(API_BASE)).origin) {
       throw asLlmError(Object.assign(new Error('AutoClaw 模型发现只接受固定服务端点。'), {code:'DISCOVERY_UNSUPPORTED'}))
     }
   }
@@ -132,7 +133,7 @@ export function apply(ctx, config = {}) {
       settingsNs,
       settingsPath:[],
       declared:false,
-      defaultBaseURL:API_BASE
+      defaultBaseURL:apiBase(API_BASE)
     }]))
     registrations.push(ctx.llm.registerModelDiscovery(settingsNs, discoverDraftModels))
   } catch (error) {

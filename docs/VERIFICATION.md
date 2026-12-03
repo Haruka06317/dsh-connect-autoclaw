@@ -7,12 +7,14 @@
 | 项 | 命令 | 实测结果 |
 |---|---|---|
 | DSH runtime | 读 `resources/app/dsh/package.json` | `@deepseek-ai/dsh` **0.2.2-rc.5** |
-| 静态检查 | `npm run check` | `{"ok":true,"version":"0.2.0","syntaxFiles":20,"locales":2,"metadata":"valid","icon":"valid SVG","dependencies":"importable"}` |
-| 离线回归 | `npm test` | **228 项通过 / 0 失败**（原 164 → 211 → 221 → 228） |
+| 静态检查 | `npm run check` | `{"ok":true,"version":"0.2.0","syntaxFiles":21,"locales":2,"metadata":"valid","icon":"valid SVG","dependencies":"importable"}` |
+| 离线回归 | `npm test` | **236 项通过 / 0 失败**（原 164 → 211 → 221 → 228 → 236） |
+| 本地模拟上游 e2e | `npm test`（`tests/e2e-upstream.test.mjs`） | **8 项通过**，真实 HTTP + 真实 SSE |
 | 真实宿主探针 | `node scripts/probe-host.mjs` | **10 项通过 / 0 失败** |
-| 打包 | `npm pack --ignore-scripts` | 29 files / 70.6 kB；`tar -tzf` 复核**不含** `docs/`、`scripts/`、`tests/` |
+| 隔离 DSH_HOME 实跑 | `dsh headless` + 假上游 | **完成完整工具闭环，exit=0** |
+| 打包 | `npm pack --ignore-scripts` | 29 files；`tar -tzf` 复核**不含** `docs/`、`scripts/`、`tests/` |
 
-### 0.1 二级验收：真实 `LlmRuntime` 上的 10 项断言
+### 0.1 二级验收 A：真实 `LlmRuntime` 上的 10 项断言
 
 探针用 `new Context()` + `new LlmRuntime(ctx)` 构造**真实宿主服务**（不是 stub），再用空临时目录注入配置，使账号发现找不到任何登录态——全程不读真实凭据、不联网、不消耗积分。实测输出：
 
@@ -32,9 +34,35 @@ PASS  disposing the plugin releases every registration            [providers=0 d
 
 其中最后一项还有一个副产物结论：宿主把首字节前的失败**不抛异常**，而是以 `finish` chunk 的 `reason.kind === 'error'` + 结构化 `failure` 交付。这正是本插件必须把失败转成 `LlmError` 的原因——分类错了宿主就无从重试或提示。
 
-探针不依赖本地 peer 链接：删掉工作区的 `node_modules/@deepseek-ai/dsh-llm` 与 `cordis` 之后重跑 `npm run verify`，仍然是 228 / 0 与 10 / 0——证明 peer 确实经 `DSH_INSTALL_DIR` 从运行中的安装解析。
+探针不依赖本地 peer 链接：删掉工作区的 `node_modules/@deepseek-ai/dsh-llm` 与 `cordis` 之后重跑 `npm run verify`，仍然全绿——证明 peer 确实经 `DSH_INSTALL_DIR` 从运行中的安装解析。
 
-### 0.2 组件执行测试（`tests/client-render.test.mjs`）
+### 0.2 二级验收 B：本地模拟上游（`tests/e2e-upstream.test.mjs`）
+
+`scripts/fake-upstream.mjs` 起一个只监听 `127.0.0.1` 的假上游，**复刻真实上游的坑**而不是提供一个顺手的形状：
+
+- 请求体出现 `max_tokens` 就回 406（真实上游行为）；
+- `messages[0]` 必须是 AutoClaw persona，否则 406；
+- 业务面只认 `Authorization`，推理面只认 `X-Authorization`，用错就是 401；
+- 工具调用 `arguments` **故意拆成两个 SSE 帧**。
+
+8 项断言实测通过，覆盖：目录与钱包经真实 HTTP 取回；流式回复按序到达；拆帧的工具参数被正确重组（`argumentsDelta` 拼接 == 原参数，`block-end.block.arguments` 可解析）；`usage` 的 `cacheReadTokens` 被正确上报；错误 token 归为 `AUTH` 而非 `TRANSPORT`；不可达上游归为 `TRANSPORT` 且消息有界；令牌不出现在错误消息里。
+
+### 0.3 二级验收 C：隔离 `DSH_HOME` 实跑
+
+在一个全新的 `DSH_HOME` 下建 `headless` profile，用 `file:` 装进本地工作副本，把默认模型覆盖到 `autoclaw`，再对假上游跑一次真实会话：
+
+```text
+dsh: reasoning:
+thinking about it
+ok
+exit=0
+```
+
+这证明插件在**真实宿主进程**里走完了：三项注册 → 模型目录 → 鉴权 → SSE 解析 → 工具调用 → 工具结果回传 → 第二轮 → 正常终止。整个过程只打 `127.0.0.1`，不产生任何真实上游请求与积分消耗。
+
+为让这条链路可复跑，新增 `AUTOCLAW_API_BASE` 环境变量覆盖，但**只接受 loopback**：`https://evil.example.com`、`http://10.0.0.5:8080`、带账号密码的 URL、`file://` 一律忽略。没有这条限制，这个变量会变成「把真实账号令牌发往任意服务器」的通道，而不是测试钩子。
+
+### 0.4 组件执行测试（`tests/client-render.test.mjs`）
 
 原先的 `client-contract` 只断言注册形状，React stub 在 `createElement` 处直接抛错，**没有任何组件被真正执行过**。本轮新增自带钩子运行时（`createElement` / `Fragment` / `useState` / `useRef` / `useEffect` / `useId` / `useCallback` / `useSyncExternalStore`）并让渲染器**递归执行嵌套子组件**，10 项断言覆盖：
 
@@ -46,15 +74,15 @@ PASS  disposing the plugin releases every registration            [providers=0 d
 
 **诚实边界**：这不是 DOM 渲染器，验证不了视觉布局、CSS 与真实 React 差异；真实观感仍只有装进客户端才能确认。
 
-### 0.3 归因回归（`tests/attribution.test.mjs`）
+### 0.5 归因回归（`tests/attribution.test.mjs`）
 
 钉住「AutoClaw 客户端 UA 在前、DSH 归因 token 在后」的合并策略，并断言推理面与业务面各自只带自己那套鉴权头、令牌不进入 UA。该测试同时捕获并修复了一个真实缺陷：空客户端 UA 会拼出前导空格，产生非法请求头值。
 
-### 0.4 仍未验证（本轮未做，不主张）
+### 0.6 仍未验证（本轮未做，不主张）
 
-- 真实模型对话（会消耗上游积分，按约束跳过）；
-- GUI 页面渲染与点击（需要已认证的 DSH web URL）；
-- 安装进 desktop profile 后的 `fiberPhase: active` 与重启存活（本轮未改动 profile、未重启 DSH）；
+- **真实上游模型对话**：会消耗上游积分，按约束跳过。本地假上游跑通不等于真实上游可用。
+- GUI 页面渲染与点击：需要已认证的 DSH web URL；`client-render` 只证明组件体不崩。
+- 安装进 desktop profile 后的 `fiberPhase: active` 与重启存活：本轮只在**隔离** profile 验证，未改动、未重启你正在用的 desktop profile。
 - 非 Windows 平台的钥匙串凭据读取。
 
 ---

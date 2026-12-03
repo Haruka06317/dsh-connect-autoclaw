@@ -20,6 +20,7 @@
  */
 
 import { WALLET_PATH, API_BASE } from './product.js'
+import { apiBase } from './endpoint.js'
 import { buildHeaders } from './headers.js'
 import { createKeyedCache } from './cache.js'
 
@@ -55,7 +56,7 @@ export function parseWallet(raw) {
  * 这一点很容易搞混，因为两个接口在同一个域名下，只是路径和头不一样。
  */
 export async function fetchWallet(token, options = {}) {
-	const res = await fetch(API_BASE + WALLET_PATH, {
+	const res = await fetch(apiBase(API_BASE) + WALLET_PATH, {
 		method: 'GET',
 		headers: buildHeaders({ token, kind: 'business', cookie: options.cookie }),
 		signal: options.signal ? AbortSignal.any([options.signal, AbortSignal.timeout(15000)]) : AbortSignal.timeout(15000)

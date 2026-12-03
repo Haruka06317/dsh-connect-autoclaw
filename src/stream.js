@@ -5,6 +5,7 @@
  */
 import { randomUUID } from 'node:crypto'
 import { API_BASE, ERROR_CODES, INFER_PATH, PROVIDER_ID, PROVIDER_NAME } from './product.js'
+import { apiBase } from './endpoint.js'
 import { buildHeaders, isWafBlock } from './headers.js'
 import { explainError } from './adapter.js'
 import { AUTOCLAW_PERSONA } from './persona.js'
@@ -214,7 +215,7 @@ export async function* streamChat({
 			lastProgress = performance.now()
 			try {
 				scope.check()
-				const res = await fetchWithSignal(fetcher, API_BASE + INFER_PATH, {
+				const res = await fetchWithSignal(fetcher, apiBase(API_BASE) + INFER_PATH, {
 					method: 'POST',
 					headers: buildHeaders({ token, kind: 'inference', model, cookie: jar || undefined, sessionId: sid, queryId: qid }),
 					body, signal: scope.signal

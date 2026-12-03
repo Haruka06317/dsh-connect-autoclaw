@@ -76,11 +76,11 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Haruka0000000/dsh-connect-autoclaw.git"
+    "url": "git+https://github.com/Haruka06317/dsh-connect-autoclaw.git"
   },
-  "homepage": "https://github.com/Haruka0000000/dsh-connect-autoclaw#readme",
+  "homepage": "https://github.com/Haruka06317/dsh-connect-autoclaw#readme",
   "bugs": {
-    "url": "https://github.com/Haruka0000000/dsh-connect-autoclaw/issues"
+    "url": "https://github.com/Haruka06317/dsh-connect-autoclaw/issues"
   },
   "license": "MIT"
 }

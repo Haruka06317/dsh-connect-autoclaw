@@ -25,7 +25,10 @@
 - 新增 `provider-contract` 回归；离线回归 164 → 211 项。
 - 新增 `tests/client-render.test.mjs`：自带钩子运行时递归执行所有已注册组件（含嵌套子组件），补掉「组件从未被调用」的盲区；离线回归 211 → 221 项。
 - 新增 `tests/attribution.test.mjs`：钉住「客户端 UA + DSH 归因 token」的合并策略；离线回归 221 → 228 项。
-- 新增 `scripts/probe-host.mjs` 二级验收：把插件挂到真实 `@deepseek-ai/dsh-llm` 服务上，验证三项注册可见、`DUPLICATE_ADAPTER` / `DUPLICATE_DISCOVERY` 码正确、离线失败以结构化 `AUTH` 抵达宿主、dispose 后全部撤销；`npm run verify` 现在串起 check → 228 项测试 → 10 项宿主探针。
+- 新增 `scripts/fake-upstream.mjs` 与 `tests/e2e-upstream.test.mjs`：只监听 loopback 的假上游，经**真实 HTTP + 真实 SSE** 验证目录、钱包、流式、拆帧工具调用重组与负向错误；离线回归 228 → 236 项。
+- 新增 `AUTOCLAW_API_BASE` 端点覆盖，**只接受 loopback**，用于本地模拟上游验收；非 loopback 值一律忽略，避免变成令牌外泄通道。
+- 新增 `scripts/probe-host.mjs` 二级验收：把插件挂到真实 `@deepseek-ai/dsh-llm` 服务上，验证三项注册可见、`DUPLICATE_ADAPTER` / `DUPLICATE_DISCOVERY` 码正确、离线失败以结构化 `AUTH` 抵达宿主、dispose 后全部撤销；`npm run verify` 现在串起 check → 236 项测试 → 10 项宿主探针。
+- 隔离 `DSH_HOME` 实跑通过：全新 headless profile 装本地包、默认模型指向 autoclaw、对假上游跑完一次真实会话（工具调用 → 工具结果 → 第二轮 → 正常终止，exit=0）。
 
 ## 0.2.0 — 2026-12-01
 
