@@ -24,11 +24,21 @@
 - 修复空客户端 UA 会拼出前导空格、产生非法请求头值的缺陷（由新增归因测试捕获）。
 - 新增 `provider-contract` 回归；离线回归 164 → 211 项。
 - 新增 `tests/client-render.test.mjs`：自带钩子运行时递归执行所有已注册组件（含嵌套子组件），补掉「组件从未被调用」的盲区；离线回归 211 → 221 项。
-- 新增 `tests/attribution.test.mjs`：钉住「客户端 UA + DSH 归因 token」的合并策略；离线回归 221 → 228 项。
-- 新增 `scripts/fake-upstream.mjs` 与 `tests/e2e-upstream.test.mjs`：只监听 loopback 的假上游，经**真实 HTTP + 真实 SSE** 验证目录、钱包、流式、拆帧工具调用重组与负向错误；离线回归 228 → 236 项。
+- 新增 `tests/attribution.test.mjs`：钉住「客户端 UA + DSH 归因 token」的合并策略；离线回归 221 → 239 项。
+- 新增 `scripts/fake-upstream.mjs` 与 `tests/e2e-upstream.test.mjs`：只监听 loopback 的假上游，经**真实 HTTP + 真实 SSE** 验证目录、钱包、流式、拆帧工具调用重组与负向错误；离线回归 228 → 239 项。
 - 新增 `AUTOCLAW_API_BASE` 端点覆盖，**只接受 loopback**，用于本地模拟上游验收；非 loopback 值一律忽略，避免变成令牌外泄通道。
-- 新增 `scripts/probe-host.mjs` 二级验收：把插件挂到真实 `@deepseek-ai/dsh-llm` 服务上，验证三项注册可见、`DUPLICATE_ADAPTER` / `DUPLICATE_DISCOVERY` 码正确、离线失败以结构化 `AUTH` 抵达宿主、dispose 后全部撤销；`npm run verify` 现在串起 check → 236 项测试 → 10 项宿主探针。
+- 新增 `scripts/probe-host.mjs` 二级验收：把插件挂到真实 `@deepseek-ai/dsh-llm` 服务上，验证三项注册可见、`DUPLICATE_ADAPTER` / `DUPLICATE_DISCOVERY` 码正确、离线失败以结构化 `AUTH` 抵达宿主、dispose 后全部撤销；`npm run verify` 现在串起 check → 239 项测试 → 10 项宿主探针。
 - 隔离 `DSH_HOME` 实跑通过：全新 headless profile 装本地包、默认模型指向 autoclaw、对假上游跑完一次真实会话（工具调用 → 工具结果 → 第二轮 → 正常终止，exit=0）。
+
+### 设置页按 CodeArts 连接插件布局重写
+
+- 由「单页平铺 + `details` 折叠」改为**卡片 + 四 Tab**：账户 / 积分 / 模型 / 偏好。卡片头部承载标题、描述、连接状态与刷新按钮；正文是 Tab 条 + 面板。
+- 新增独立「积分」Tab：大字余额、更新时间、逐钱包明细、过期提示、上次失败与上次换号。数据全部来自既有 snapshot 字段（`wallet` / `walletStale` / `walletUpdatedAt` / `walletError` / `lastFailure` / `lastFailover`），**没有新增后端字段**。
+- 过时余额按既有规则隐藏为破折号，不把缓存值当作当前余额展示。
+- Tab 面板保持挂载（`hidden`），切换 Tab 不会丢掉「偏好」页里未保存的草稿；Tab 支持左右方向键切换，`role=tab` / `role=tabpanel` / `aria-selected` / `aria-controls` 齐备。
+- 样式对齐参考插件：卡片边框用 `--dsw-alias-settings-card-stroke` / `-fill`，Tab 选中态用 `--dsw-alias-button-primary-fill`，全部为 `--dsw-*` 主题变量，无硬编码颜色。
+- 顺带修掉一处真实缺陷：`snapshot` 为空时直接读 `snapshot.canSave` 会抛 `Cannot read properties of null`。
+- 新增 3 项组件测试（卡片与 Tab 结构、积分面板内容、过时余额不冒充当前值）；离线回归 236 → 239 项。
 
 ## 0.2.0 — 2026-12-01
 

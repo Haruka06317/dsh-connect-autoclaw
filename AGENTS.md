@@ -24,7 +24,7 @@ DSH provider 插件：把 AutoClaw 桌面应用的已登录账号接成 DSH 模�
 | `src/llm-error.js` | AutoClaw 错误 → DSH `LlmError`（用宿主 `LLM_FAILURE_CODES`） |
 | `src/dsh-peer.js` | `@deepseek-ai/dsh-llm` 的可控解析入口 |
 | `src/transport.js` / `src/wallet.js` / `src/settings.js` / `src/headers.js` / `src/cache.js` / `src/accounts.js` / `src/product.js` | 支撑模块 |
-| `client.js` | 设置页（`settings.section`，order 32） |
+| `client.js` | 设置页（`settings.section`，order 32）：卡片 + 四 Tab（账户 / 积分 / 模型 / 偏好） |
 | `docs/ARCHITECTURE.md` / `docs/VERIFICATION.md` | 架构与验收记录 |
 
 ## 设置页注册（硬约束）
@@ -57,7 +57,7 @@ DSH provider 插件：把 AutoClaw 桌面应用的已登录账号接成 DSH 模�
 ## 测试（`--test-isolation=none` 不能省）
 
 ```bash
-node --test --test-isolation=none tests/*.test.mjs   # 236 项
+node --test --test-isolation=none tests/*.test.mjs   # 239 项
 node scripts/check.mjs
 node scripts/probe-host.mjs                          # 真实宿主服务探针，10 项
 ```

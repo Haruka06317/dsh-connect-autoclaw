@@ -230,45 +230,7 @@ window.__ModuleLoader__.load({
   }
 }
 
-    const CSS = `
-.ac-page,.ac-dialog{font:inherit;font-size:13px;line-height:1.5;color:var(--dsw-alias-label-primary);box-sizing:border-box}
-.ac-page{display:flex;flex-direction:column;gap:12px;width:100%;max-width:820px;min-width:0}
-.ac-page *,.ac-dialog *{box-sizing:border-box}
-.ac-head,.ac-row,.ac-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.ac-head{justify-content:space-between}.ac-title{display:flex;gap:8px;align-items:center;font-size:15px;line-height:22px;font-weight:500;margin:0}
-.ac-stack{display:flex;flex-direction:column;gap:8px;min-width:0}.ac-section{padding-top:12px;border-top:.5px solid var(--dsw-alias-border-l3)}
-.ac-muted,.ac-help{color:var(--dsw-alias-label-tertiary);font-size:12px;margin:0}.ac-help{margin-top:2px}
-.ac-error{color:var(--dsw-alias-state-error-primary);white-space:pre-wrap;overflow-wrap:anywhere;margin:0;font-size:12px}
-.ac-warn{color:var(--dsw-alias-state-warn-label);margin:0;font-size:12px}.ac-success{color:var(--dsw-alias-state-success-primary);margin:0}
-.ac-tag{display:inline-flex;align-items:center;gap:5px;font-size:12px;line-height:20px;color:var(--dsw-alias-label-secondary)}
-.ac-dot{width:7px;height:7px;flex:none;border-radius:50%;background:var(--dsw-alias-label-tertiary)}
-.ac-tag[data-state=connected] .ac-dot{background:var(--dsw-alias-state-success-primary)}
-.ac-tag[data-state=expired] .ac-dot,.ac-tag[data-state=unavailable] .ac-dot{background:var(--dsw-alias-state-warn-label)}
-.ac-button,.ac-badge{font:inherit;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:.5px solid var(--dsw-alias-border-l3);border-radius:8px;background:transparent;color:var(--dsw-alias-label-primary);padding:4px 10px;min-height:28px;cursor:pointer}
-.ac-button-primary{border-color:transparent;background:var(--dsw-alias-button-primary-fill);color:var(--dsw-alias-label-primary-foreground)}
-.ac-button:disabled{opacity:.45;cursor:default}.ac-button:hover:not(:disabled),.ac-badge:hover{background:var(--dsw-alias-interactive-bg-hover)}
-.ac-button-primary:hover:not(:disabled){background:var(--dsw-alias-button-primary-hover)}
-.ac-button:focus-visible,.ac-badge:focus-visible,.ac-field:focus-visible,.ac-switch:focus-visible,.ac-summary:focus-visible{outline:2px solid var(--dsw-alias-state-business-primary);outline-offset:2px}
-.ac-field{font:inherit;max-width:100%;min-height:28px;border:.5px solid var(--dsw-alias-border-l3);border-radius:6px;padding:3px 8px;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-settings-card-fill);color-scheme:inherit}
-.ac-field:disabled{opacity:.55}.ac-field[aria-invalid=true]{border-color:var(--dsw-alias-state-error-primary)}
-.ac-field option{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-settings-card-fill)}
-.ac-select{min-width:160px;flex:1}.ac-context{width:120px}.ac-interval{width:92px}
-.ac-switch{width:16px;height:16px;margin:0;accent-color:var(--dsw-alias-state-business-primary);vertical-align:middle;cursor:pointer}
-.ac-switch:disabled{opacity:.45;cursor:default}.ac-check{display:flex;align-items:flex-start;gap:8px}.ac-check .ac-switch{margin-top:3px;flex:none}
-.ac-credit-total{font-size:20px;font-weight:500;font-variant-numeric:tabular-nums;line-height:1.3}.ac-wallets{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin:0}.ac-wallets dt{color:var(--dsw-alias-label-secondary);overflow-wrap:anywhere}.ac-wallets dd{margin:0;font-variant-numeric:tabular-nums;text-align:right}
-.ac-summary{cursor:pointer;font-size:13px;font-weight:500}.ac-summary + .ac-stack{padding-top:10px}
-.ac-accounts{display:flex;flex-direction:column;gap:6px;margin:0;padding:8px 0 0;list-style:none}.ac-account{display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
-.ac-table-wrap{overflow-x:auto;max-width:100%}.ac-table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}.ac-table th{font-weight:500;color:var(--dsw-alias-label-secondary);white-space:nowrap}
-.ac-table th,.ac-table td{padding:7px 6px;border-bottom:.5px solid var(--dsw-alias-border-l3);vertical-align:middle}.ac-table th:first-child,.ac-table td:first-child{padding-left:0}.ac-table td:first-child{min-width:150px;overflow-wrap:anywhere}.ac-table th:last-child,.ac-table td:last-child{padding-right:0}
-.ac-model-name{font-size:13px;font-weight:500}.ac-test-cell{white-space:nowrap}.ac-test-cell .ac-error{white-space:normal;max-width:220px}.ac-test-latency{font-size:12px;font-variant-numeric:tabular-nums;margin-top:4px}
-.ac-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.ac-reply{margin:0;padding:10px;border-radius:6px;background:var(--dsw-alias-settings-card-fill);white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-height:160px;overflow:auto}
-.ac-badge{border:none;font-size:12px;line-height:18px;min-height:22px;padding:1px 8px;white-space:nowrap;color:var(--dsw-alias-label-tertiary);border-radius:6px;font-variant-numeric:tabular-nums}
-.ac-dock-entry{display:inline-flex;min-width:0;align-items:center}
-.ac-dialog{margin:auto;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;border:.5px solid var(--dsw-alias-border-l3);border-radius:12px;padding:16px;background:var(--dsw-alias-settings-card-fill)}
-.ac-dialog::backdrop{background:var(--dsw-alias-bg-mask-1)}
-@media(max-width:520px){.ac-page{gap:10px}.ac-row .ac-select{width:100%;flex-basis:100%}.ac-head{align-items:flex-start}}
-@media(prefers-reduced-motion:reduce){.ac-page *,.ac-dialog *{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-`
+    const CSS = `.ac-page{display:flex;flex-direction:column;gap:12px;width:100%;max-width:820px;min-width:0;box-sizing:border-box}.ac-card{border:.5px solid var(--dsw-alias-settings-card-stroke);border-radius:var(--dsw-radius-lg);background:var(--dsw-alias-settings-card-fill);box-sizing:border-box;width:100%;min-width:0}.ac-card-head{display:flex;align-items:flex-start;gap:12px;padding:14px 16px}.ac-card-headtext{display:flex;flex-direction:column;flex:1;gap:6px;min-width:0}.ac-card-name{margin:0;color:var(--dsw-alias-label-primary);font-size:15px;font-weight:600;line-height:22px}.ac-card-desc{margin:0;color:var(--dsw-alias-label-tertiary);font-size:13px;line-height:20px}.ac-card-headactions{display:inline-flex;align-items:center;gap:8px;flex:none}.ac-card-body{border-top:.5px solid var(--dsw-alias-border-l2);margin:0 16px;padding:4px 0 16px;min-width:0}.ac-tabs{margin-top:12px;min-width:0}.ac-tablist{display:flex;gap:4px;border-bottom:.5px solid var(--dsw-alias-border-l2);margin-bottom:12px;overflow-x:auto;scrollbar-width:none}.ac-tablist::-webkit-scrollbar{display:none}.ac-tab{appearance:none;font:inherit;cursor:pointer;border:none;background:transparent;color:var(--dsw-alias-label-tertiary);padding:6px 12px;border-radius:var(--dsw-radius-sm) var(--dsw-radius-sm) 0 0;font-size:13px;line-height:20px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-.5px}.ac-tab:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.ac-tab-active{color:var(--dsw-alias-label-primary);font-weight:600;border-bottom-color:var(--dsw-alias-button-primary-fill)}.ac-tab:focus-visible{outline:2px solid var(--dsw-alias-button-primary-fill);outline-offset:-2px}.ac-tabpanel{padding-top:2px;min-width:0}.ac-tabpanel[hidden]{display:none}.ac-usage-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ac-usage-total{color:var(--dsw-alias-label-primary);font-size:24px;font-weight:600;line-height:32px;font-variant-numeric:tabular-nums}.ac-usage-unit{color:var(--dsw-alias-label-tertiary);font-size:13px;line-height:20px}.ac-usage-meta{color:var(--dsw-alias-label-tertiary);font-size:12px;line-height:18px;margin-left:auto;font-variant-numeric:tabular-nums}.ac-head{justify-content:space-between}.ac-section{padding-top:12px;border-top:.5px solid var(--dsw-alias-border-l3)}.ac-row{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;min-width:0}.ac-actions{display:flex;gap:8px;flex-wrap:wrap}.ac-title{margin:0;color:var(--dsw-alias-label-primary);font-size:15px;font-weight:600;line-height:22px}.ac-stack{display:flex;flex-direction:column;gap:8px;min-width:0}.ac-muted{color:var(--dsw-alias-label-tertiary);margin:0;font-size:12px;line-height:18px}.ac-help{color:var(--dsw-alias-label-tertiary);margin:0;font-size:12px;line-height:18px}.ac-error{color:var(--dsw-alias-state-error-primary);margin:0;font-size:12px;line-height:18px}.ac-warn{color:var(--dsw-alias-state-warn-label);margin:0;font-size:12px;line-height:18px}.ac-success{color:var(--dsw-alias-state-success-primary);margin:0;font-size:12px;line-height:18px}.ac-tag{display:inline-flex;align-items:center;gap:6px;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:18px}.ac-dot{width:6px;height:6px;border-radius:50%;flex:none;background:var(--dsw-alias-label-tertiary)}.ac-tag[data-state=connected] .ac-dot{background:var(--dsw-alias-state-success-primary)}.ac-tag[data-state=expired] .ac-dot,.ac-tag[data-state=unavailable] .ac-dot{background:var(--dsw-alias-state-warn-label)}.ac-button,.ac-badge{font:inherit;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:.5px solid var(--dsw-alias-border-l3);border-radius:8px;background:transparent;color:var(--dsw-alias-label-primary);padding:4px 10px;min-height:28px;cursor:pointer}.ac-button-primary{border-color:transparent;background:var(--dsw-alias-button-primary-fill);color:var(--dsw-alias-label-primary-foreground)}.ac-button:disabled{opacity:.45;cursor:default}.ac-button:hover:not(:disabled),.ac-badge:hover{background:var(--dsw-alias-interactive-bg-hover)}.ac-button-primary:hover:not(:disabled){background:var(--dsw-alias-button-primary-hover)}.ac-field{font:inherit;box-sizing:border-box;border:.5px solid var(--dsw-alias-border-l3);border-radius:8px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);padding:4px 8px;min-height:28px;min-width:0}.ac-field:disabled{opacity:.55}.ac-switch{appearance:auto;width:16px;height:16px;margin:0;accent-color:var(--dsw-alias-button-primary-fill);cursor:pointer;flex:none}.ac-summary{cursor:pointer;color:var(--dsw-alias-label-primary);font-size:13px;font-weight:600;line-height:20px}.ac-select{min-width:120px}.ac-context{width:120px}.ac-interval{width:90px}.ac-check{display:flex;align-items:center;gap:8px;color:var(--dsw-alias-label-primary);font-size:13px;line-height:20px;cursor:pointer}.ac-credit-total{color:var(--dsw-alias-label-primary);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.ac-wallets{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:12px;line-height:18px}.ac-wallets dt{color:var(--dsw-alias-label-tertiary)}.ac-wallets dd{margin:0;color:var(--dsw-alias-label-primary);font-variant-numeric:tabular-nums}.ac-accounts{display:flex;flex-direction:column;gap:6px;min-width:0}.ac-account{border:.5px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-md);background:var(--dsw-alias-bg-layer-2);padding:8px 10px;font-size:12px;line-height:18px;min-width:0}.ac-table-wrap{overflow-x:auto;min-width:0}.ac-table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}.ac-table th{color:var(--dsw-alias-label-tertiary);font-weight:500;padding:4px 6px;border-bottom:.5px solid var(--dsw-alias-border-l2);white-space:nowrap}.ac-table td{padding:4px 6px;border-bottom:.5px solid var(--dsw-alias-border-l1);vertical-align:middle}.ac-model-name{color:var(--dsw-alias-label-primary);font-weight:500}.ac-test-cell{white-space:nowrap}.ac-test-latency{color:var(--dsw-alias-label-tertiary);font-size:11px}.ac-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:.5px solid var(--dsw-alias-border-l2);margin-top:12px;padding-top:12px}.ac-reply{margin:0;white-space:pre-wrap;word-break:break-word;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:18px;max-height:200px;overflow:auto}.ac-dock-entry{display:inline-flex;align-items:center;gap:6px}.ac-dialog{border:.5px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-lg);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);padding:16px;max-width:420px;width:calc(100vw - 32px);box-shadow:var(--dsw-elevation-prominent)}.ac-dialog::backdrop{background:var(--dsw-alias-bg-scrim, var(--dsw-alias-bg-layer-1))}`
 
     function fault(message, code) {
       return Object.assign(new Error(message || ''), { code: code || '' })
@@ -730,6 +692,75 @@ window.__ModuleLoader__.load({
         )
       ))
     }
+    /**
+     * Tabs: a tablist of buttons over one visible panel each.
+     * Panels stay mounted (`hidden`) so switching away from the settings tab does
+     * not throw away a half-typed draft.
+     */
+    function Tabs({ tabs, active, onSelect, t }) {
+      const baseId = React.useId()
+      const index = tabs.findIndex(tab => tab.id === active)
+      return h('div', { className: 'ac-tabs' },
+        h('div', { className: 'ac-tablist', role: 'tablist', 'aria-label': t('section.label') },
+          tabs.map(tab => h('button', {
+            key: tab.id,
+            type: 'button',
+            role: 'tab',
+            id: `${baseId}-${tab.id}-tab`,
+            className: 'ac-tab' + (tab.id === active ? ' ac-tab-active' : ''),
+            'aria-selected': tab.id === active,
+            'aria-controls': `${baseId}-${tab.id}-panel`,
+            tabIndex: tab.id === active ? 0 : -1,
+            onClick: () => onSelect(tab.id),
+            onKeyDown: event => {
+              if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+              event.preventDefault()
+              const step = event.key === 'ArrowRight' ? 1 : -1
+              onSelect(tabs[(index + step + tabs.length) % tabs.length].id)
+            },
+          }, tab.label(t)))),
+        tabs.map(tab => h('div', {
+          key: tab.id,
+          role: 'tabpanel',
+          id: `${baseId}-${tab.id}-panel`,
+          'aria-labelledby': `${baseId}-${tab.id}-tab`,
+          className: 'ac-tabpanel',
+          hidden: tab.id !== active,
+        }, tab.render())))
+    }
+
+    /** Usage tab: credits, per-wallet breakdown, last failure and last failover. */
+    function UsagePanel({ state, t, language }) {
+      const snapshot = state.snapshot
+      if (!snapshot) return null
+      const wallet = snapshot.wallet
+      const usable = balanceUsable(state, Date.now())
+      const total = usable && wallet ? formatNumber(wallet.total, language) : '—'
+      const wallets = usable && wallet && Array.isArray(wallet.visible) ? wallet.visible : []
+      return h('div', { className: 'ac-stack' },
+        h('div', { className: 'ac-usage-head' },
+          h('span', { className: 'ac-usage-total' }, total),
+          h('span', { className: 'ac-usage-unit' }, t('credits.title')),
+          h('span', { className: 'ac-usage-meta' },
+            snapshot.walletUpdatedAt
+              ? t('credits.updated', { time: formatTime(snapshot.walletUpdatedAt, language) })
+              : t('credits.unknown'))
+        ),
+        snapshot.walletStale ? h('p', { className: 'ac-warn' }, t('credits.stale')) : null,
+        snapshot.walletError ? h(ErrorLine, null, t('credits.error', { error: snapshot.walletError })) : null,
+        wallets.length
+          ? h('dl', { className: 'ac-wallets' }, wallets.map((entry, position) => h(React.Fragment, { key: String(entry.type) + '-' + position },
+            h('dt', null, entry.name || entry.type || '—'),
+            h('dd', null, entry.view || formatNumber(entry.balance, language)))))
+          : h('p', { className: 'ac-muted' }, t('credits.empty')),
+        wallet && wallet.hasSubscription ? h('p', { className: 'ac-muted' }, t('credits.subscription')) : null,
+        snapshot.lastFailure
+          ? h(ErrorLine, null, t('connection.lastFailure', { model: snapshot.lastFailure.model || '—', message: snapshot.lastFailure.message }))
+          : null,
+        snapshot.lastFailover ? h('p', { className: 'ac-muted' }, t('connection.failover', snapshot.lastFailover)) : null
+      )
+    }
+
     function ConnectionCard(props) {
       const { store, t, locale } = props
       const state = useStore(store, true)
@@ -737,6 +768,7 @@ window.__ModuleLoader__.load({
       const snapshot = state.snapshot
       const [draftState, setDraft] = React.useState(null)
       const [validation, setValidation] = React.useState(null)
+      const [tab, setTab] = React.useState('account')
       const intervalId = React.useId()
       const intervalHelp = React.useId()
       const positionId = React.useId()
@@ -772,48 +804,75 @@ window.__ModuleLoader__.load({
           setValidation(null)
         }
       }
+      // Card + tabs, following the layout of the CodeArts connector: one bordered
+      // card whose header carries the status, and a tab strip over the body.
+      const tabs = snapshot ? [
+        {
+          id: 'account',
+          label: translate => translate('account.label'),
+          render: () => h(AccountSection, { state, store, t, language }),
+        },
+        {
+          id: 'usage',
+          label: translate => translate('credits.title'),
+          render: () => h(UsagePanel, { state, t, language }),
+        },
+        {
+          id: 'models',
+          label: translate => translate('catalog.label'),
+          render: () => h(ModelEditor, { state, store, dirty, snapshot, draft: draftState ? draftState.value : copySettings(snapshot.settings), update, disabled, t, language }),
+        },
+        {
+          id: 'settings',
+          label: translate => translate('settings.title'),
+          render: () => draftState ? h('div', { className: 'ac-stack' },
+            h('label', { className: 'ac-check' }, h(Switch, { label: t('settings.autoFailover'), checked: draftState.value.autoFailover, disabled, onChange: value => update('autoFailover', value) }), h('span', null, t('settings.autoFailover'))),
+            h('label', { className: 'ac-check' }, h(Switch, { label: t('settings.composerCredits'), checked: draftState.value.showComposerCredits, disabled, onChange: value => update('showComposerCredits', value) }), h('span', null, t('settings.composerCredits'))),
+            h('div', { className: 'ac-row' },
+              h('label', { htmlFor: positionId }, t('settings.creditsPosition')),
+              h('select', { id: positionId, className: 'ac-field ac-select', value: draftState.value.creditsPosition, disabled: disabled || !draftState.value.showComposerCredits, onChange: event => update('creditsPosition', event.target.value) },
+                h('option', { value: 'input' }, t('settings.creditsPosition.input')),
+                h('option', { value: 'below' }, t('settings.creditsPosition.below')))),
+            h('div', { className: 'ac-row' },
+              h('label', { htmlFor: intervalId }, t('settings.refreshInterval')),
+              h('input', {
+                id: intervalId, className: 'ac-field ac-interval', type: 'number', min: 15, max: 600, step: 1, inputMode: 'numeric',
+                'aria-describedby': intervalHelp,
+                'aria-invalid': validation !== null && (Number(draftState.value.refreshIntervalSeconds) < 15 || Number(draftState.value.refreshIntervalSeconds) > 600),
+                disabled, value: draftState.value.refreshIntervalSeconds,
+                onChange: event => update('refreshIntervalSeconds', event.target.value),
+              })),
+            h('p', { id: intervalHelp, className: 'ac-help' }, t('settings.refreshHelp')),
+            h(ErrorLine, null, validation)
+          ) : h('p', { className: 'ac-muted' }, t('loading')),
+        },
+      ] : []
+
       return h('section', { className: 'ac-page', 'aria-label': t('section.label'), 'data-autoclaw-connection': true, 'aria-busy': state.loading || state.action !== null },
         h(Style),
-        h('div', { className: 'ac-head' },
-          h('h2', { className: 'ac-title' }, t('title'), snapshot ? h(StatusTag, { state, t }) : null),
-          h(Button, { onClick: () => { void store.refresh() }, disabled: state.action !== null }, t(state.action === 'refresh' || (snapshot && snapshot.refreshing) ? 'refreshing' : 'refresh'))
-        ),
-        state.loading && !snapshot ? h('p', { className: 'ac-muted', role: 'status' }, t('loading')) : null,
-        state.error && !snapshot ? h(Button, { onClick: () => { void store.load() }, disabled: state.loading }, t('retry')) : null,
-        h(Feedback, { state, t }),
-        snapshot ? h(React.Fragment, null,
-          h(AccountSection, { state, store, t, language }),
-          h('details', { className: 'ac-section' },
-            h('summary', { className: 'ac-summary' }, t('credits.title')),
-            h(Credits, { state, t, language })
+        h('div', { className: 'ac-card' },
+          h('div', { className: 'ac-card-head' },
+            h('div', { className: 'ac-card-headtext' },
+              h('h2', { className: 'ac-card-name' }, t('title')),
+              h('p', { className: 'ac-card-desc' }, t('description'))),
+            h('div', { className: 'ac-card-headactions' },
+              snapshot ? h(StatusTag, { state, t }) : null,
+              h(Button, { onClick: () => { void store.refresh() }, disabled: state.action !== null }, t(state.action === 'refresh' || (snapshot && snapshot.refreshing) ? 'refreshing' : 'refresh')))
           ),
-          snapshot.lastFailure ? h(ErrorLine, null, t('connection.lastFailure', { model: snapshot.lastFailure.model || '—', message: snapshot.lastFailure.message })) : null,
-          snapshot.lastFailover ? h('p', { className: 'ac-muted' }, t('connection.failover', snapshot.lastFailover)) : null,
-          !snapshot.canSave ? h('p', { className: 'ac-warn' }, t('settings.readOnly')) : null,
-          draftState ? h(React.Fragment, null,
-            h(ModelEditor, { state, store, dirty, snapshot, draft: draftState.value, update, disabled, t, language }),
-            h('details', { className: 'ac-section', open: true },
-              h('summary', { className: 'ac-summary' }, t('settings.title')),
-              h('div', { className: 'ac-stack' },
-                h('label', { className: 'ac-check' }, h(Switch, { label: t('settings.autoFailover'), checked: draftState.value.autoFailover, disabled, onChange: value => update('autoFailover', value) }), h('span', null, t('settings.autoFailover'))),
-                h('label', { className: 'ac-check' }, h(Switch, { label: t('settings.composerCredits'), checked: draftState.value.showComposerCredits, disabled, onChange: value => update('showComposerCredits', value) }), h('span', null, t('settings.composerCredits'))),
-                h('div', { className: 'ac-row' },
-                  h('label', { htmlFor: positionId }, t('settings.creditsPosition')),
-                  h('select', { id: positionId, className: 'ac-field ac-select', value: draftState.value.creditsPosition, disabled: disabled || !draftState.value.showComposerCredits, onChange: event => update('creditsPosition', event.target.value) },
-                    h('option', { value: 'input' }, t('settings.creditsPosition.input')),
-                    h('option', { value: 'below' }, t('settings.creditsPosition.below')))
-                ),
-                h('div', { className: 'ac-row' }, h('label', { htmlFor: intervalId }, t('settings.refreshInterval')), h('input', { id: intervalId, className: 'ac-field ac-interval', type: 'number', min: 15, max: 600, step: 1, inputMode: 'numeric', 'aria-describedby': intervalHelp, 'aria-invalid': validation !== null && (Number(draftState.value.refreshIntervalSeconds) < 15 || Number(draftState.value.refreshIntervalSeconds) > 600), disabled, value: draftState.value.refreshIntervalSeconds, onChange: event => update('refreshIntervalSeconds', event.target.value) })),
-                h('p', { id: intervalHelp, className: 'ac-help' }, t('settings.refreshHelp'))
-              )
-            ),
-            h('div', { className: 'ac-footer ac-section' },
+          h('div', { className: 'ac-card-body' },
+            state.loading && !snapshot ? h('p', { className: 'ac-muted', role: 'status' }, t('loading')) : null,
+            state.error && !snapshot ? h(Button, { onClick: () => { void store.load() }, disabled: state.loading }, t('retry')) : null,
+            h(Feedback, { state, t }),
+            !snapshot || snapshot.canSave ? null : h('p', { className: 'ac-warn' }, t('settings.readOnly')),
+            snapshot ? h(Tabs, { tabs, active: tab, onSelect: setTab, t }) : null,
+            draftState ? h('div', { className: 'ac-footer' },
               h('span', { className: 'ac-muted', role: 'status' }, dirty ? t('unsaved') : ''),
-              h('div', { className: 'ac-actions' }, h(Button, { disabled: disabled || !dirty, onClick: reset }, t('reset')), h(Button, { primary: true, disabled: disabled || !dirty, onClick: () => { void save() } }, t(state.action === 'save' ? 'saving' : 'save')))
-            ),
-            h(ErrorLine, null, validation)
-          ) : null
-        ) : null
+              h('div', { className: 'ac-actions' },
+                h(Button, { disabled: disabled || !dirty, onClick: reset }, t('reset')),
+                h(Button, { primary: true, disabled: disabled || !dirty, onClick: () => { void save() } }, t(state.action === 'save' ? 'saving' : 'save'))))
+              : null
+          )
+        )
       )
     }
     /** Native dialog top layer escapes the composer's clipping without a second app root. */

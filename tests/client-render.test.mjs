@@ -293,7 +293,64 @@ test('the settings section body executes and renders accounts, models and prefer
   assert.ok(!text.includes('acct-a,acct-b'), 'account ids were concatenated into one label')
 })
 
-test('the settings section renders a model row per catalog entry', async () => {
+test('the settings section renders a card with a tab strip over four panels', async () => {
+  const { registrations, harness } = await mountClient()
+  const section = registrations.find(item => item.options.name === 'settings.section')
+  const props = await hydrate(section)
+  const element = harness.render(() => section.component(props))
+
+  const classes = classesOf(element)
+  assert.ok(classes.has('ac-card'), 'expected the bordered card shell')
+  assert.ok(classes.has('ac-card-head'), 'expected the card header')
+  assert.ok(classes.has('ac-card-body'), 'expected the card body')
+  assert.ok(classes.has('ac-tablist'), 'expected a tab strip')
+  assert.ok(classes.has('ac-tab'), 'expected tab buttons')
+
+  const tabs = []
+  walk(element, node => { if (node.props?.role === 'tab') tabs.push(node) })
+  assert.equal(tabs.length, 4, `expected 4 tabs, got ${tabs.length}`)
+  assert.equal(tabs.filter(tab => tab.props['aria-selected'] === true).length, 1, 'exactly one tab is selected')
+  assert.equal(tabs[0].props['aria-selected'], true, 'the account tab is the default')
+
+  const panels = []
+  walk(element, node => { if (node.props?.role === 'tabpanel') panels.push(node) })
+  assert.equal(panels.length, 4, `expected 4 panels, got ${panels.length}`)
+  assert.equal(panels.filter(panel => panel.props.hidden === false).length, 1, 'exactly one panel is visible')
+  // Panels stay mounted so a half-typed draft survives a tab switch.
+  assert.ok(panels.every(panel => panel.props.hidden !== undefined), 'inactive panels are hidden, not unmounted')
+})
+
+test('the usage panel reports credits, wallets and staleness from the snapshot', async () => {
+  const { registrations, harness } = await mountClient()
+  const section = registrations.find(item => item.options.name === 'settings.section')
+  const props = await hydrate(section)
+  const element = harness.render(() => section.component(props))
+
+  const panels = []
+  walk(element, node => { if (node.props?.role === 'tabpanel') panels.push(node) })
+  const usage = panels[1]
+  assert.ok(usage, 'the usage panel exists')
+  const text = textOf(usage)
+  assert.ok(!/undefined|NaN|\[object Object\]/.test(text), `usage panel leaked a placeholder: ${text.slice(0, 160)}`)
+  // The fixture wallet has total 1234 and one visible reward wallet.
+  assert.ok(text.includes('1,234') || text.includes('1234'), 'the credit total is not shown')
+  assert.ok(countOf(usage, node => node.type === 'dl') === 1, 'the per-wallet breakdown is missing')
+})
+
+test('the usage panel hides a stale balance instead of presenting it as current', async () => {
+  const stale = snapshot({ walletStale: true })
+  const { registrations, harness } = await mountClient({ statusSnapshot: stale })
+  const section = registrations.find(item => item.options.name === 'settings.section')
+  const props = await hydrate(section)
+  const element = harness.render(() => section.component(props))
+  const panels = []
+  walk(element, node => { if (node.props?.role === 'tabpanel') panels.push(node) })
+  const text = textOf(panels[1])
+  // A stale wallet must not read as a live number.
+  assert.ok(!/1,234/.test(text), 'a stale wallet was shown as a current balance')
+})
+
+test('the model tab renders a row per catalog entry', async () => {
   const { registrations, harness } = await mountClient()
   const section = registrations.find(item => item.options.name === 'settings.section')
   const props = await hydrate(section)

@@ -426,7 +426,15 @@ test('a refreshed account change clears a previous account test receipt', async 
 
 test('styles, accessible dialog and artwork have structural safeguards', () => {
   const css = source.match(/const CSS = `([\s\S]*?)`/)[1]
-  assert.ok([...css.matchAll(/var\((--[^),]+)/g)].every(match => match[1].startsWith('--dsw-alias-')))
+  // Every colour must come from a theme token. Radius/elevation tokens are not
+  // `--dsw-alias-*` but are still theme-provided, so the prefix check is scoped
+  // to colour-bearing declarations rather than every var() use.
+  const colourVars = [...css.matchAll(/var\((--[^),]+)/g)]
+    .map(match => match[1])
+    .filter(name => /(?:color|bg|background|stroke|fill|border|state|label|shadow|scrim)/i.test(name))
+  assert.ok(colourVars.length > 0, 'the stylesheet should use theme colour tokens')
+  assert.ok(colourVars.every(name => name.startsWith('--dsw-')), `non-theme colour token: ${colourVars.find(n => !n.startsWith('--dsw-'))}`)
+  assert.ok([...css.matchAll(/var\((--[^),]+)/g)].every(match => match[1].startsWith('--dsw-')))
   assert.ok(!/(?:#[0-9a-f]{3,8}\b|rgba?\(|hsla?\()/i.test(css))
   assert.ok(source.includes('dialog.showModal()'))
   assert.ok(source.includes('onCancel: event => { event.preventDefault(); close() }'))

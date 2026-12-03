@@ -8,7 +8,7 @@
 |---|---|---|
 | DSH runtime | 读 `resources/app/dsh/package.json` | `@deepseek-ai/dsh` **0.2.2-rc.5** |
 | 静态检查 | `npm run check` | `{"ok":true,"version":"0.2.0","syntaxFiles":21,"locales":2,"metadata":"valid","icon":"valid SVG","dependencies":"importable"}` |
-| 离线回归 | `npm test` | **236 项通过 / 0 失败**（原 164 → 211 → 221 → 228 → 236） |
+| 离线回归 | `npm test` | **239 项通过 / 0 失败**（原 164 → 211 → 221 → 228 → 236） |
 | 本地模拟上游 e2e | `npm test`（`tests/e2e-upstream.test.mjs`） | **8 项通过**，真实 HTTP + 真实 SSE |
 | 真实宿主探针 | `node scripts/probe-host.mjs` | **10 项通过 / 0 失败** |
 | 隔离 DSH_HOME 实跑 | `dsh headless` + 假上游 | **完成完整工具闭环，exit=0** |
