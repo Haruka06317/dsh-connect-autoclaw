@@ -119,7 +119,27 @@ window.__ModuleLoader__.load({
     "test.success": "{model} responded in {latency} ms · {time}",
     "test.failed": "{model} test failed: {error}",
     "test.reply": "Model reply",
-    "test.latency": "{latency} ms"
+    "test.latency": "{latency} ms",
+    "login.open": "Sign in",
+    "login.title": "Sign in to AutoClaw",
+    "login.cancel": "Cancel",
+    "login.tabSms": "Phone",
+    "login.tabWechat": "WeChat",
+    "login.phone": "Phone number",
+    "login.code": "Code",
+    "login.sendCode": "Send code",
+    "login.resend": "Resend",
+    "login.captcha": "Verification",
+    "login.captchaSolve": "Complete verification",
+    "login.captchaReady": "Verified",
+    "login.submit": "Sign in",
+    "login.working": "Signing in…",
+    "login.signOut": "Sign out",
+    "login.wechatHint": "Open the link below, scan it in WeChat and confirm, then refresh here.",
+    "login.startWechat": "Get WeChat link",
+    "login.openWechat": "Open authorisation page",
+    "login.checkAgain": "Done, refresh",
+    "loginDone": "Signed in"
   },
   "zh": {
     "title": "AutoClaw",
@@ -226,11 +246,31 @@ window.__ModuleLoader__.load({
     "test.success": "{model} 已回复，耗时 {latency} ms · {time}",
     "test.failed": "{model} 测试失败：{error}",
     "test.reply": "模型回复",
-    "test.latency": "{latency} ms"
+    "test.latency": "{latency} ms",
+    "login.open": "登录账号",
+    "login.title": "登录 AutoClaw 账号",
+    "login.cancel": "取消",
+    "login.tabSms": "手机号",
+    "login.tabWechat": "微信扫码",
+    "login.phone": "手机号",
+    "login.code": "验证码",
+    "login.sendCode": "发送验证码",
+    "login.resend": "重新发送",
+    "login.captcha": "安全验证",
+    "login.captchaSolve": "完成验证",
+    "login.captchaReady": "已验证",
+    "login.submit": "登录",
+    "login.working": "登录中…",
+    "login.signOut": "退出",
+    "login.wechatHint": "点击下方按钮后，在浏览器里用微信扫码并确认，然后回到这里刷新。",
+    "login.startWechat": "获取微信登录链接",
+    "login.openWechat": "打开微信授权页",
+    "login.checkAgain": "我已完成，刷新",
+    "loginDone": "登录成功"
   }
 }
 
-    const CSS = `.ac-page{display:flex;flex-direction:column;gap:12px;width:100%;max-width:820px;min-width:0;box-sizing:border-box}.ac-card{border:.5px solid var(--dsw-alias-settings-card-stroke);border-radius:var(--dsw-radius-lg);background:var(--dsw-alias-settings-card-fill);box-sizing:border-box;width:100%;min-width:0}.ac-card-head{display:flex;align-items:flex-start;gap:12px;padding:14px 16px}.ac-card-headtext{display:flex;flex-direction:column;flex:1;gap:6px;min-width:0}.ac-card-name{margin:0;color:var(--dsw-alias-label-primary);font-size:15px;font-weight:600;line-height:22px}.ac-card-desc{margin:0;color:var(--dsw-alias-label-tertiary);font-size:13px;line-height:20px}.ac-card-headactions{display:inline-flex;align-items:center;gap:8px;flex:none}.ac-card-body{border-top:.5px solid var(--dsw-alias-border-l2);margin:0 16px;padding:4px 0 16px;min-width:0}.ac-tabs{margin-top:12px;min-width:0}.ac-tablist{display:flex;gap:4px;border-bottom:.5px solid var(--dsw-alias-border-l2);margin-bottom:12px;overflow-x:auto;scrollbar-width:none}.ac-tablist::-webkit-scrollbar{display:none}.ac-tab{appearance:none;font:inherit;cursor:pointer;border:none;background:transparent;color:var(--dsw-alias-label-tertiary);padding:6px 12px;border-radius:var(--dsw-radius-sm) var(--dsw-radius-sm) 0 0;font-size:13px;line-height:20px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-.5px}.ac-tab:hover{background:var(--dsw-alias-interactive-bg-hover);color:var(--dsw-alias-label-primary)}.ac-tab-active{color:var(--dsw-alias-label-primary);font-weight:600;border-bottom-color:var(--dsw-alias-button-primary-fill)}.ac-tab:focus-visible{outline:2px solid var(--dsw-alias-button-primary-fill);outline-offset:-2px}.ac-tabpanel{padding-top:2px;min-width:0}.ac-tabpanel[hidden]{display:none}.ac-usage-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ac-usage-total{color:var(--dsw-alias-label-primary);font-size:24px;font-weight:600;line-height:32px;font-variant-numeric:tabular-nums}.ac-usage-unit{color:var(--dsw-alias-label-tertiary);font-size:13px;line-height:20px}.ac-usage-meta{color:var(--dsw-alias-label-tertiary);font-size:12px;line-height:18px;margin-left:auto;font-variant-numeric:tabular-nums}.ac-head{justify-content:space-between}.ac-section{padding-top:12px;border-top:.5px solid var(--dsw-alias-border-l3)}.ac-row{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;min-width:0}.ac-actions{display:flex;gap:8px;flex-wrap:wrap}.ac-title{margin:0;color:var(--dsw-alias-label-primary);font-size:15px;font-weight:600;line-height:22px}.ac-stack{display:flex;flex-direction:column;gap:8px;min-width:0}.ac-muted{color:var(--dsw-alias-label-tertiary);margin:0;font-size:12px;line-height:18px}.ac-help{color:var(--dsw-alias-label-tertiary);margin:0;font-size:12px;line-height:18px}.ac-error{color:var(--dsw-alias-state-error-primary);margin:0;font-size:12px;line-height:18px}.ac-warn{color:var(--dsw-alias-state-warn-label);margin:0;font-size:12px;line-height:18px}.ac-success{color:var(--dsw-alias-state-success-primary);margin:0;font-size:12px;line-height:18px}.ac-tag{display:inline-flex;align-items:center;gap:6px;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:18px}.ac-dot{width:6px;height:6px;border-radius:50%;flex:none;background:var(--dsw-alias-label-tertiary)}.ac-tag[data-state=connected] .ac-dot{background:var(--dsw-alias-state-success-primary)}.ac-tag[data-state=expired] .ac-dot,.ac-tag[data-state=unavailable] .ac-dot{background:var(--dsw-alias-state-warn-label)}.ac-button,.ac-badge{font:inherit;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:.5px solid var(--dsw-alias-border-l3);border-radius:8px;background:transparent;color:var(--dsw-alias-label-primary);padding:4px 10px;min-height:28px;cursor:pointer}.ac-button-primary{border-color:transparent;background:var(--dsw-alias-button-primary-fill);color:var(--dsw-alias-label-primary-foreground)}.ac-button:disabled{opacity:.45;cursor:default}.ac-button:hover:not(:disabled),.ac-badge:hover{background:var(--dsw-alias-interactive-bg-hover)}.ac-button-primary:hover:not(:disabled){background:var(--dsw-alias-button-primary-hover)}.ac-field{font:inherit;box-sizing:border-box;border:.5px solid var(--dsw-alias-border-l3);border-radius:8px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);padding:4px 8px;min-height:28px;min-width:0}.ac-field:disabled{opacity:.55}.ac-switch{appearance:auto;width:16px;height:16px;margin:0;accent-color:var(--dsw-alias-button-primary-fill);cursor:pointer;flex:none}.ac-summary{cursor:pointer;color:var(--dsw-alias-label-primary);font-size:13px;font-weight:600;line-height:20px}.ac-select{min-width:120px}.ac-context{width:120px}.ac-interval{width:90px}.ac-check{display:flex;align-items:center;gap:8px;color:var(--dsw-alias-label-primary);font-size:13px;line-height:20px;cursor:pointer}.ac-credit-total{color:var(--dsw-alias-label-primary);font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}.ac-wallets{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0;font-size:12px;line-height:18px}.ac-wallets dt{color:var(--dsw-alias-label-tertiary)}.ac-wallets dd{margin:0;color:var(--dsw-alias-label-primary);font-variant-numeric:tabular-nums}.ac-accounts{display:flex;flex-direction:column;gap:6px;min-width:0}.ac-account{border:.5px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-md);background:var(--dsw-alias-bg-layer-2);padding:8px 10px;font-size:12px;line-height:18px;min-width:0}.ac-table-wrap{overflow-x:auto;min-width:0}.ac-table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}.ac-table th{color:var(--dsw-alias-label-tertiary);font-weight:500;padding:4px 6px;border-bottom:.5px solid var(--dsw-alias-border-l2);white-space:nowrap}.ac-table td{padding:4px 6px;border-bottom:.5px solid var(--dsw-alias-border-l1);vertical-align:middle}.ac-model-name{color:var(--dsw-alias-label-primary);font-weight:500}.ac-test-cell{white-space:nowrap}.ac-test-latency{color:var(--dsw-alias-label-tertiary);font-size:11px}.ac-footer{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:.5px solid var(--dsw-alias-border-l2);margin-top:12px;padding-top:12px}.ac-reply{margin:0;white-space:pre-wrap;word-break:break-word;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:18px;max-height:200px;overflow:auto}.ac-dock-entry{display:inline-flex;align-items:center;gap:6px}.ac-dialog{border:.5px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-lg);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);padding:16px;max-width:420px;width:calc(100vw - 32px);box-shadow:var(--dsw-elevation-prominent)}.ac-dialog::backdrop{background:var(--dsw-alias-bg-scrim, var(--dsw-alias-bg-layer-1))}`
+    const CSS = `.ac-page{display:flex;flex-direction:column;gap:14px;width:100%;max-width:760px;min-width:0;box-sizing:border-box;font-variant-numeric:tabular-nums}.ac-card{border:.5px solid var(--dsw-alias-settings-card-stroke);border-radius:var(--dsw-radius-lg);background:var(--dsw-alias-settings-card-fill);box-sizing:border-box;width:100%;min-width:0}.ac-card-head{display:flex;align-items:flex-start;gap:16px;padding:16px 18px 14px}.ac-card-headtext{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}.ac-card-name{margin:0;color:var(--dsw-alias-label-primary);font-size:15px;font-weight:600;line-height:22px;letter-spacing:-.01em}.ac-card-desc{margin:0;color:var(--dsw-alias-label-tertiary);font-size:13px;line-height:20px}.ac-card-headactions{display:inline-flex;align-items:center;gap:10px;flex:none;padding-top:2px}.ac-card-body{border-top:.5px solid var(--dsw-alias-border-l2);margin:0 18px;padding:0 0 18px;min-width:0}.ac-tabs{margin-top:14px;min-width:0}.ac-tablist{display:flex;gap:2px;border-bottom:.5px solid var(--dsw-alias-border-l2);margin-bottom:16px;overflow-x:auto;scrollbar-width:none}.ac-tablist::-webkit-scrollbar{display:none}.ac-tablist-inline{margin-bottom:12px}.ac-tab{appearance:none;font:inherit;cursor:pointer;border:none;background:transparent;color:var(--dsw-alias-label-tertiary);padding:7px 11px;font-size:13px;line-height:20px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-.5px;transition:color .12s ease}.ac-tab:hover{color:var(--dsw-alias-label-primary)}.ac-tab-active{color:var(--dsw-alias-label-primary);font-weight:600;border-bottom-color:var(--dsw-alias-button-primary-fill)}.ac-tab:focus-visible{outline:2px solid var(--dsw-alias-button-primary-fill);outline-offset:-2px;border-radius:var(--dsw-radius-sm)}.ac-tabpanel{padding-top:0;min-width:0}.ac-tabpanel[hidden]{display:none}.ac-section{padding-top:16px;border-top:.5px solid var(--dsw-alias-border-l2);margin-top:16px;min-width:0}.ac-section:first-child{padding-top:0;border-top:none;margin-top:0}.ac-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}.ac-section-title{margin:0;color:var(--dsw-alias-label-primary);font-size:13px;font-weight:600;line-height:20px}.ac-list{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}.ac-list-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:.5px solid var(--dsw-alias-border-l1);min-width:0;flex-wrap:wrap}.ac-list-row:last-child{border-bottom:none}.ac-list-main{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.ac-list-name{color:var(--dsw-alias-label-primary);font-size:13px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ac-list-meta{color:var(--dsw-alias-label-tertiary);font-size:12px;line-height:18px}.ac-list-side{display:inline-flex;align-items:center;gap:10px;flex:none}.ac-login-entry{display:flex;justify-content:flex-start;margin-top:14px}.ac-login{border:.5px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-md);padding:14px 16px;margin-top:14px;min-width:0}.ac-login-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}.ac-login-title{margin:0;color:var(--dsw-alias-label-primary);font-size:13px;font-weight:600;line-height:20px}.ac-login-body{display:flex;flex-direction:column;gap:10px;min-width:0}.ac-login-url{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ac-link{color:var(--dsw-alias-button-primary-fill);font-size:13px;line-height:20px;text-decoration:underline;text-underline-offset:2px}.ac-field-row{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}.ac-field-label{color:var(--dsw-alias-label-secondary);font-size:13px;line-height:20px;min-width:64px;flex:none}.ac-usage-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ac-usage-total{color:var(--dsw-alias-label-primary);font-size:24px;font-weight:600;line-height:32px;letter-spacing:-.02em}.ac-usage-unit{color:var(--dsw-alias-label-tertiary);font-size:13px;line-height:20px}.ac-usage-meta{color:var(--dsw-alias-label-tertiary);font-size:12px;line-height:18px;margin-left:auto}.ac-head{justify-content:space-between}.ac-row{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;min-width:0}.ac-actions{display:flex;gap:8px;flex-wrap:wrap}.ac-title{margin:0;color:var(--dsw-alias-label-primary);font-size:15px;font-weight:600;line-height:22px}.ac-stack{display:flex;flex-direction:column;gap:10px;min-width:0}.ac-muted{color:var(--dsw-alias-label-tertiary);margin:0;font-size:12px;line-height:18px}.ac-help{color:var(--dsw-alias-label-tertiary);margin:0;font-size:12px;line-height:18px}.ac-error{color:var(--dsw-alias-state-error-primary);margin:0;font-size:12px;line-height:18px}.ac-warn{color:var(--dsw-alias-state-warn-label);margin:0;font-size:12px;line-height:18px}.ac-success{color:var(--dsw-alias-state-success-primary);margin:0;font-size:12px;line-height:18px}.ac-tag{display:inline-flex;align-items:center;gap:6px;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:18px}.ac-dot{width:6px;height:6px;border-radius:50%;flex:none;background:var(--dsw-alias-label-tertiary)}.ac-tag[data-state=connected] .ac-dot{background:var(--dsw-alias-state-success-primary)}.ac-tag[data-state=expired] .ac-dot,.ac-tag[data-state=unavailable] .ac-dot{background:var(--dsw-alias-state-warn-label)}.ac-button,.ac-badge{font:inherit;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:.5px solid var(--dsw-alias-border-l3);border-radius:var(--dsw-radius-sm);background:transparent;color:var(--dsw-alias-label-primary);padding:4px 10px;min-height:28px;cursor:pointer;transition:background .12s ease,opacity .12s ease}.ac-button-primary{border-color:transparent;background:var(--dsw-alias-button-primary-fill);color:var(--dsw-alias-label-primary-foreground)}.ac-button:disabled{opacity:.45;cursor:default}.ac-button:hover:not(:disabled),.ac-badge:hover{background:var(--dsw-alias-interactive-bg-hover)}.ac-button-primary:hover:not(:disabled){background:var(--dsw-alias-button-primary-hover)}.ac-button:focus-visible,.ac-badge:focus-visible{outline:2px solid var(--dsw-alias-button-primary-fill);outline-offset:1px}.ac-field{font:inherit;box-sizing:border-box;border:.5px solid var(--dsw-alias-border-l3);border-radius:var(--dsw-radius-sm);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);padding:4px 9px;min-height:28px;min-width:0;max-width:100%}.ac-field:disabled{opacity:.55}.ac-field:focus-visible{outline:2px solid var(--dsw-alias-button-primary-fill);outline-offset:-1px;border-color:transparent}.ac-field::placeholder{color:var(--dsw-alias-label-tertiary)}.ac-switch{appearance:auto;width:16px;height:16px;margin:0;accent-color:var(--dsw-alias-button-primary-fill);cursor:pointer;flex:none}.ac-switch:focus-visible{outline:2px solid var(--dsw-alias-button-primary-fill);outline-offset:2px}.ac-select{min-width:130px}.ac-context{width:110px}.ac-interval{width:84px}.ac-check{display:flex;align-items:center;gap:9px;color:var(--dsw-alias-label-primary);font-size:13px;line-height:20px;cursor:pointer;padding:5px 0}.ac-credit-total{color:var(--dsw-alias-label-primary);font-size:15px;font-weight:600}.ac-wallets{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:12px;line-height:18px}.ac-wallets dt{color:var(--dsw-alias-label-tertiary)}.ac-wallets dd{margin:0;color:var(--dsw-alias-label-primary);text-align:right}.ac-table-wrap{overflow-x:auto;min-width:0}.ac-table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}.ac-table th{color:var(--dsw-alias-label-tertiary);font-weight:500;padding:6px 8px;border-bottom:.5px solid var(--dsw-alias-border-l2);white-space:nowrap}.ac-table td{padding:7px 8px;border-bottom:.5px solid var(--dsw-alias-border-l1);vertical-align:middle}.ac-table tr:last-child td{border-bottom:none}.ac-model-name{color:var(--dsw-alias-label-primary);font-weight:500}.ac-test-cell{white-space:nowrap}.ac-test-latency{color:var(--dsw-alias-label-tertiary);font-size:11px}.ac-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:.5px solid var(--dsw-alias-border-l2);margin-top:16px;padding-top:14px}.ac-reply{margin:0;white-space:pre-wrap;word-break:break-word;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:18px;max-height:200px;overflow:auto}.ac-dock-entry{display:inline-flex;align-items:center;gap:6px}.ac-captcha-mount{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483647}.ac-dialog{border:.5px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-lg);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);padding:18px;max-width:420px;width:calc(100vw - 32px);box-shadow:var(--dsw-elevation-prominent)}.ac-dialog::backdrop{background:var(--dsw-alias-bg-scrim, var(--dsw-alias-bg-layer-1))}.ac-page ::selection{background:var(--dsw-alias-button-primary-fill);color:var(--dsw-alias-label-primary-foreground)}.ac-page :focus-visible{outline-offset:2px}`
 
     function fault(message, code) {
       return Object.assign(new Error(message || ''), { code: code || '' })
@@ -401,6 +441,16 @@ window.__ModuleLoader__.load({
               publish({ testResult: result })
               return result
             }
+            // Sign-in steps answer with either a config/proof payload or the new
+            // snapshot. Only the snapshot goes through adopt(); the others are
+            // handed back to the caller untouched.
+            if (action.startsWith('login')) {
+              if (isSnapshot(result)) {
+                adopt(result)
+                publish({ notice: 'loginDone' })
+              }
+              return result
+            }
             adopt(result)
             publish({ notice: action === 'refresh' ? (result.refreshing ? 'refreshPending' : 'refreshed') : action === 'save' ? 'saved' : 'accountChanged' })
             return result
@@ -452,6 +502,14 @@ window.__ModuleLoader__.load({
           return mutate('test', '/test', { model })
         },
         clearNotice: () => { publish({ notice: null, actionError: null }) },
+        // Sign-in surface. Each step is its own request so a failure names the
+        // step that failed rather than collapsing into one opaque "login failed".
+        loginConfig: () => mutate('login-config', '/login/config', {}),
+        sendLoginCode: (phone, captcha) => mutate('login-code', '/login/send-code', { phone, captcha }),
+        signInWithCode: (phone, code) => mutate('login', '/login/code', { phone, code }),
+        requestLoginUrl: navigateUri => mutate('login-url', '/login/oauth-url', { navigateUri }),
+        completeLogin: (code, state, navigateUri) => mutate('login-oauth', '/login/oauth', { code, state, navigateUri }),
+        signOut: accountKey => mutate('logout', '/login/logout', { accountKey }),
         dispose() {
           if (disposed) return
           stopPoll()
@@ -548,15 +606,178 @@ window.__ModuleLoader__.load({
         h('p', { className: 'ac-help' }, t('account.addHint')),
         !snapshot.signedIn || expired(snapshot, Date.now()) ? h('p', { className: 'ac-warn' }, t('connection.loginHint')) : null,
         snapshot.reason ? h('p', { className: 'ac-muted' }, t('connection.reason', { reason: snapshot.reason })) : null,
-        accounts.length === 0 ? h('p', { className: 'ac-muted' }, t('account.none')) : h('details', null,
-          h('summary', { className: 'ac-summary' }, t('account.list', { count: accounts.length })),
-          h('ul', { className: 'ac-accounts' }, accounts.map(account => h('li', { className: 'ac-account', key: account.accountKey },
-            h('span', null, (account.label || account.phone || account.accountKey) + ' · ' + AccountStatus({ account, t, language }) + (account.selected ? ' · ' + t('account.selected') : '')),
-            account.expiresAt ? h('span', { className: 'ac-muted' }, t('account.expires', { time: formatTime(account.expiresAt, language) })) : null,
-            h(ErrorLine, null, account.error ? t('account.error', { account: account.label || account.accountKey, error: account.error }) : '')
-          )))
+        // Flat list: every account is visible at once. No disclosure widget — the
+        // page answers "which account am I on" in one look.
+        accounts.length === 0
+          ? h('p', { className: 'ac-muted' }, t('account.none'))
+          : h('ul', { className: 'ac-list', 'aria-label': t('account.list', { count: accounts.length }) },
+            accounts.map(account => h('li', { className: 'ac-list-row', key: account.accountKey },
+              h('div', { className: 'ac-list-main' },
+                h('span', { className: 'ac-list-name' }, account.label || account.phone || account.accountKey),
+                h('span', { className: 'ac-list-meta' }, AccountStatus({ account, t, language }) + (account.active ? ' · ' + t('account.active') : '') + (account.selected ? ' · ' + t('account.selected') : ''))),
+              h('div', { className: 'ac-list-side' },
+                account.expiresAt ? h('span', { className: 'ac-list-meta' }, t('account.expires', { time: formatTime(account.expiresAt, language) })) : null,
+                account.source === 'login' ? h(Button, { onClick: () => { void store.signOut(account.accountKey) }, disabled: busy }, t('login.signOut')) : null),
+              account.error ? h(ErrorLine, null, t('account.error', { account: account.label || account.accountKey, error: account.error })) : null
+            ))),
+        h(LoginPanel, { state, store, t })
+      )
+    }
+
+    /**
+     * In-panel sign-in: SMS code or WeChat.
+     *
+     * The upstream gateway gates both behind an Aliyun slider, so a captcha proof
+     * is obtained first and passed with the request. The widget is loaded lazily —
+     * a user who never opens this form never downloads it.
+     */
+    function LoginPanel({ state, store, t }) {
+      const [open, setOpen] = React.useState(false)
+      const [method, setMethod] = React.useState('sms')
+      const [phone, setPhone] = React.useState('')
+      const [code, setCode] = React.useState('')
+      const [captcha, setCaptcha] = React.useState(null)
+      const [captchaNote, setCaptchaNote] = React.useState(null)
+      const [sent, setSent] = React.useState(false)
+      const [url, setUrl] = React.useState(null)
+      const mountRef = React.useRef(null)
+      const busy = state.action !== null
+      const titleId = React.useId()
+
+      // Ask the gateway whether a captcha gate is active before the user types.
+      React.useEffect(() => {
+        if (!open) return
+        let live = true
+        void store.loginConfig().then(config => {
+          if (live && config && config.enabled === true) setCaptchaNote({ enabled: true, config })
+        })
+        return () => { live = false }
+      }, [open])
+
+      if (!open) {
+        return h('div', { className: 'ac-login-entry' },
+          h(Button, { primary: true, disabled: busy, onClick: () => setOpen(true) }, t('login.open')))
+      }
+
+      const solveCaptcha = async () => {
+        try {
+          const proof = await requestAliyunProof(captchaNote && captchaNote.config, mountRef.current)
+          setCaptcha(proof)
+          setCaptchaNote(previous => ({ ...(previous || {}), solved: true }))
+          return proof
+        } catch (error) {
+          setCaptchaNote(previous => ({ ...(previous || {}), error: error.message }))
+          return null
+        }
+      }
+
+      const sendCode = async () => {
+        const proof = captchaNote && captchaNote.enabled && !captcha ? await solveCaptcha() : captcha
+        if (captchaNote && captchaNote.enabled && !proof) return
+        const result = await store.sendLoginCode(phone, proof || undefined)
+        if (result && result.cooldownSeconds) setSent(true)
+      }
+
+      const submit = async () => {
+        const result = await store.signInWithCode(phone, code)
+        if (result) { setOpen(false); setPhone(''); setCode(''); setCaptcha(null); setSent(false) }
+      }
+
+      const startWechat = async () => {
+        const proof = captchaNote && captchaNote.enabled && !captcha ? await solveCaptcha() : captcha
+        if (captchaNote && captchaNote.enabled && !proof) return
+        const navigateUri = typeof window !== 'undefined' && window.location ? window.location.origin : ''
+        const result = await store.requestLoginUrl(navigateUri)
+        if (result && result.url) setUrl(result.url)
+      }
+
+      return h('div', { className: 'ac-login', role: 'group', 'aria-labelledby': titleId, ref: mountRef },
+        h('div', { className: 'ac-login-head' },
+          h('h3', { id: titleId, className: 'ac-login-title' }, t('login.title')),
+          h(Button, { disabled: busy, onClick: () => setOpen(false) }, t('login.cancel'))),
+        h('div', { className: 'ac-tablist ac-tablist-inline', role: 'tablist', 'aria-label': t('login.title') },
+          h('button', { type: 'button', role: 'tab', className: 'ac-tab' + (method === 'sms' ? ' ac-tab-active' : ''), 'aria-selected': method === 'sms', onClick: () => setMethod('sms') }, t('login.tabSms')),
+          h('button', { type: 'button', role: 'tab', className: 'ac-tab' + (method === 'wechat' ? ' ac-tab-active' : ''), 'aria-selected': method === 'wechat', onClick: () => setMethod('wechat') }, t('login.tabWechat'))),
+
+        method === 'sms' ? h('div', { className: 'ac-login-body' },
+          h('label', { className: 'ac-field-row' },
+            h('span', { className: 'ac-field-label' }, t('login.phone')),
+            h('input', { className: 'ac-field', type: 'tel', inputMode: 'numeric', autoComplete: 'tel', maxLength: 11, value: phone, disabled: busy, onChange: event => setPhone(event.target.value.replace(/\D/g, '').slice(0, 11)) })),
+          h('div', { className: 'ac-field-row' },
+            h('label', { className: 'ac-field-label', htmlFor: 'ac-code' }, t('login.code')),
+            h('input', { id: 'ac-code', className: 'ac-field', inputMode: 'numeric', autoComplete: 'one-time-code', maxLength: 8, value: code, disabled: busy, onChange: event => setCode(event.target.value.replace(/\D/g, '').slice(0, 8)) }),
+            h(Button, { disabled: busy || phone.length !== 11, onClick: () => { void sendCode() } }, t(sent ? 'login.resend' : 'login.sendCode'))),
+          captchaNote && captchaNote.enabled ? h('div', { className: 'ac-field-row' },
+            h('span', { className: 'ac-field-label' }, t('login.captcha')),
+            captchaNote.solved ? h('span', { className: 'ac-list-meta' }, t('login.captchaReady')) : h(Button, { disabled: busy, onClick: () => { void solveCaptcha() } }, t('login.captchaSolve'))) : null,
+          captchaNote && captchaNote.error ? h(ErrorLine, null, captchaNote.error) : null,
+          h(Button, { primary: true, disabled: busy || phone.length !== 11 || code.length < 4, onClick: () => { void submit() } }, t(busy ? 'login.working' : 'login.submit'))
+        ) : h('div', { className: 'ac-login-body' },
+          h('p', { className: 'ac-help' }, t('login.wechatHint')),
+          url
+            ? h('div', { className: 'ac-login-url' },
+              h('a', { className: 'ac-link', href: url, target: '_blank', rel: 'noreferrer noopener' }, t('login.openWechat')),
+              h(Button, { onClick: () => { void store.refresh() } }, t('login.checkAgain')))
+            : h(Button, { primary: true, disabled: busy, onClick: () => { void startWechat() } }, t('login.startWechat'))
         )
       )
+    }
+
+    /**
+     * Load Alibaba's captcha SDK and solve one slider.
+     *
+     * The SDK is loaded from its CDN on demand and mounted inside this plugin's
+     * own card, never appended to `document.body`: the host owns the page root,
+     * and a plugin that adds a second root there leaks across unmounts. The mount
+     * is removed as soon as it reports a proof.
+     */
+    function requestAliyunProof(config, host) {
+      const ALIYUN_SRC = 'https://o.alicdn.com/captcha-frontend/aliyunCaptcha/AliyunCaptcha.js'
+      return new Promise((resolve, reject) => {
+        if (typeof document === 'undefined') { reject(new Error('当前环境不支持验证码。')); return }
+        const sceneId = config && typeof config.sceneId === 'string' ? config.sceneId : ''
+        const prefix = config && typeof config.prefix === 'string' ? config.prefix : ''
+        const region = config && typeof config.region === 'string' ? config.region : 'cn'
+        if (!sceneId || !prefix) { reject(new Error('验证码配置缺失，请重试。')); return }
+
+        const parent = host && host.isConnected ? host : null
+        if (!parent) { reject(new Error('验证码挂载点不可用，请重试。')); return }
+
+        const mount = document.createElement('div')
+        mount.className = 'ac-captcha-mount'
+        parent.appendChild(mount)
+        const cleanup = () => { try { mount.remove() } catch { /* already gone */ } }
+
+        const start = () => {
+          if (typeof window.initAliyunCaptcha !== 'function') { cleanup(); reject(new Error('验证码组件加载失败。')); return }
+          try {
+            window.initAliyunCaptcha({
+              SceneId: sceneId,
+              prefix,
+              mode: 'popup',
+              element: mount,
+              button: mount,
+              captchaVerifyCallback: detail => { cleanup(); resolve(detail && detail.captchaVerifyParam); return { captchaResult: true, bizResult: true } },
+              onBizResultCallback: () => {},
+              getInstance: () => {},
+              slideStyle: { width: 320, height: 40 },
+              language: 'cn',
+              region
+            })
+          } catch (error) { cleanup(); reject(error) }
+        }
+
+        if (typeof window.initAliyunCaptcha === 'function') { start(); return }
+        const existing = document.querySelector('script[data-autoclaw-captcha]')
+        if (existing) { existing.addEventListener('load', start, { once: true }); return }
+        const script = document.createElement('script')
+        script.src = ALIYUN_SRC
+        script.async = true
+        script.dataset.autoclawCaptcha = 'true'
+        script.onload = start
+        script.onerror = () => { cleanup(); reject(new Error('验证码组件下载失败，请检查网络。')) }
+        document.head.appendChild(script)
+      })
     }
     function Credits({ state, t, language }) {
       const snapshot = state.snapshot
@@ -601,13 +822,14 @@ window.__ModuleLoader__.load({
         setRunningModel(model)
         return store.testModel(model)
       }
-      return h('details', { className: 'ac-section', open: true },
-        h('summary', { className: 'ac-summary' }, t('models.title', { count: snapshot.models.length })),
+      // Flat section: the whole catalog is visible at once, no disclosure widget.
+      return h('div', { className: 'ac-section' },
+        h('div', { className: 'ac-section-head' },
+          h('h3', { className: 'ac-section-title' }, t('models.title', { count: snapshot.models.length })),
+          h('span', { className: 'ac-list-meta' },
+            (['remote', 'local', 'fallback'].includes(catalog.source) ? t('catalog.' + catalog.source) : '—')
+            + (catalog.updatedAt ? ' · ' + t('catalog.updated', { time: formatTime(catalog.updatedAt, language) }) : ''))),
         h('div', { className: 'ac-stack' },
-          h('div', { className: 'ac-row ac-muted' },
-            h('span', null, t('catalog.label') + ': ' + (['remote', 'local', 'fallback'].includes(catalog.source) ? t('catalog.' + catalog.source) : '—')),
-            h('span', null, t('catalog.updated', { time: formatTime(catalog.updatedAt, language) }))
-          ),
           h(ErrorLine, null, catalog.error ? t('catalog.error', { error: catalog.error }) : ''),
           snapshot.models.length ? h('div', { className: 'ac-table-wrap' }, h('table', { className: 'ac-table' },
             h('thead', null, h('tr', null, ['name', 'enabled', 'images', 'context', 'test'].map(key => h('th', { key, scope: 'col' }, t('models.' + key))))),

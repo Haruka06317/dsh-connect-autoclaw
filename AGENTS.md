@@ -23,6 +23,7 @@ DSH provider 插件：把 AutoClaw 桌面应用的已登录账号接成 DSH 模�
 | `src/llm.js` | DSH 归因 UA token 与合并策略（从 `DSH_INSTALL_DIR` 解析 peer） |
 | `src/llm-error.js` | AutoClaw 错误 → DSH `LlmError`（用宿主 `LLM_FAILURE_CODES`） |
 | `src/dsh-peer.js` | `@deepseek-ai/dsh-llm` 的可控解析入口 |
+| `src/login.js` | 内置登录：短信验证码 / 微信 OAuth / 令牌刷新（端点读自客户端） |
 | `src/transport.js` / `src/wallet.js` / `src/settings.js` / `src/headers.js` / `src/cache.js` / `src/accounts.js` / `src/product.js` | 支撑模块 |
 | `client.js` | 设置页（`settings.section`，order 32）：卡片 + 四 Tab（账户 / 积分 / 模型 / 偏好） |
 | `docs/ARCHITECTURE.md` / `docs/VERIFICATION.md` | 架构与验收记录 |
@@ -52,17 +53,23 @@ DSH provider 插件：把 AutoClaw 桌面应用的已登录账号接成 DSH 模�
 
 保留：账号列表（脱敏账号 / 到期 / 可用 / 冷却）、优先账号选择、自动换号开关、积分与钱包（**未知余额显示破折号而非 0**）、积分位置切换（输入框 / 输入框下方）、添加账号入口（= 强制重扫本机登录态，登录动作本身在 AutoClaw 客户端完成）、模型目录来源与更新时间、逐模型开关、图片开关、上下文覆盖、刷新间隔 15–600s、保存反馈、逐模型测速按钮（确认对话框带费用提示与 `TEST_BUSY` 并发互斥，行内显示耗时回执）。
 
-**不要编造**：签到、OAuth 授权、账号密钥导出。
+**不要编造**：签到、账号密钥导出。
+
+内置登录已实现（短信验证码 + 微信 OAuth），但边界是：
+
+- 登录凭据只在进程内持有，**不写入 AutoClaw 客户端自己的文件**。
+- 端点必须来自客户端实测，不得凭猜补新端点。
+- 验证码 SDK 挂在本插件卡片内部，**不往 `document.body` 追加节点**。
 
 ## 测试（`--test-isolation=none` 不能省）
 
 ```bash
-node --test --test-isolation=none tests/*.test.mjs   # 239 项
+node --test --test-isolation=none tests/*.test.mjs   # 262 项
 node scripts/check.mjs
 node scripts/probe-host.mjs                          # 真实宿主服务探针，10 项
 ```
 
-测试文件：`unit` / `runtime` / `protocol-regression` / `client-contract` / `client-render` / `catalog-race` / `adapter-contract` / `integration-regression` / `stream-lifecycle` / `provider-contract` / `attribution` / `e2e-upstream`。
+测试文件：`unit` / `login` / `runtime` / `protocol-regression` / `client-contract` / `client-render` / `catalog-race` / `adapter-contract` / `integration-regression` / `stream-lifecycle` / `provider-contract` / `attribution` / `e2e-upstream`。
 
 - `provider-contract`：模型发现的凭据/端点守卫与 `maxTokens` 封顶、三件注册的失败回滚、`defaultMaxTokens` 上限、`prepareCall` 快照隔离、volatile 配置热更新。
 - `client-render`：自带钩子运行时**真正执行**每个已注册组件（含嵌套子组件），补掉「组件从未被调用」的盲区；它不是 DOM 渲染器，不验证视觉与 CSS。

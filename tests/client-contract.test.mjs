@@ -216,11 +216,17 @@ test('per-model speed tests are explicit, confirmed and mutually exclusive', () 
   assert.ok(source.includes("t('test.latency', { latency: formatNumber(rowResult.latencyMs, language) })"))
 })
 
-test('add-account entry rescans local sign-ins without inventing an OAuth flow', () => {
+test('add-account entry rescans local sign-ins and offers in-panel sign-in', () => {
   assert.ok(source.includes("t(busy ? 'account.adding' : 'account.add')"))
   assert.ok(source.includes("t('account.addHint')"))
   assert.ok(!source.includes("'/check-in'"))
-  assert.ok(!/oauth/i.test(source))
+  // Sign-in is a real, verified surface now: SMS code and WeChat, both gated by
+  // the upstream captcha. It must not invent a check-in or a token export.
+  assert.ok(source.includes("'/login/send-code'"), 'the SMS step must call its own endpoint')
+  assert.ok(source.includes("'/login/code'"), 'the code exchange must call its own endpoint')
+  assert.ok(source.includes("'/login/oauth-url'"), 'the WeChat path must request a real OAuth URL')
+  assert.ok(!/check-?in/i.test(source), 'no check-in flow may appear')
+  assert.ok(!/exportToken|downloadToken|copyToken/i.test(source), 'the panel must never offer token export')
 })
 
 test('state reads coalesce; a failed initial read ends loading and schedules retry', async () => {
@@ -436,12 +442,19 @@ test('styles, accessible dialog and artwork have structural safeguards', () => {
   assert.ok(colourVars.every(name => name.startsWith('--dsw-')), `non-theme colour token: ${colourVars.find(n => !n.startsWith('--dsw-'))}`)
   assert.ok([...css.matchAll(/var\((--[^),]+)/g)].every(match => match[1].startsWith('--dsw-')))
   assert.ok(!/(?:#[0-9a-f]{3,8}\b|rgba?\(|hsla?\()/i.test(css))
+  // The design bans disclosure widgets in this page: everything a tab shows is
+  // visible at once. A `details` here would silently reintroduce the collapse.
+  assert.ok(!/h\('details'/.test(source), 'the page must not use a details disclosure')
+  assert.ok(!/h\('summary'/.test(source), 'the page must not use a summary disclosure')
+  // The host owns the page root. The captcha SDK mounts into this plugin's own
+  // card, so no code may append to document.body (a comment may still mention it).
+  const codeOnly = source.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '')
+  assert.ok(!/document\.body/.test(codeOnly), 'no code may append a node to document.body')
   assert.ok(source.includes('dialog.showModal()'))
   assert.ok(source.includes('onCancel: event => { event.preventDefault(); close() }'))
   assert.ok(source.includes('previous.focus()'))
   assert.ok(source.includes("role: 'switch'"))
   assert.ok(source.includes("'aria-describedby': receipt ? undefined : noticeId"))
-  assert.ok(!source.includes('document.body'))
   assert.ok(!source.includes('setInterval('))
   assert.ok(!source.includes("'/check-in'"))
   assert.match(icon, /width="36" height="36" viewBox="0 0 36 36"/)

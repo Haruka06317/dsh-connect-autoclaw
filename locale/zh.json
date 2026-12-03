@@ -108,6 +108,26 @@
     "test.success": "{model} 已回复，耗时 {latency} ms · {time}",
     "test.failed": "{model} 测试失败：{error}",
     "test.reply": "模型回复",
-    "test.latency": "{latency} ms"
+    "test.latency": "{latency} ms",
+    "login.open": "登录账号",
+    "login.title": "登录 AutoClaw 账号",
+    "login.cancel": "取消",
+    "login.tabSms": "手机号",
+    "login.tabWechat": "微信扫码",
+    "login.phone": "手机号",
+    "login.code": "验证码",
+    "login.sendCode": "发送验证码",
+    "login.resend": "重新发送",
+    "login.captcha": "安全验证",
+    "login.captchaSolve": "完成验证",
+    "login.captchaReady": "已验证",
+    "login.submit": "登录",
+    "login.working": "登录中…",
+    "login.signOut": "退出",
+    "login.wechatHint": "点击下方按钮后，在浏览器里用微信扫码并确认，然后回到这里刷新。",
+    "login.startWechat": "获取微信登录链接",
+    "login.openWechat": "打开微信授权页",
+    "login.checkAgain": "我已完成，刷新",
+    "loginDone": "登录成功"
   }
 }

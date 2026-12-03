@@ -350,7 +350,49 @@ test('the usage panel hides a stale balance instead of presenting it as current'
   assert.ok(!/1,234/.test(text), 'a stale wallet was shown as a current balance')
 })
 
-test('the model tab renders a row per catalog entry', async () => {
+test('the account tab lists accounts flat, with no disclosure widget', async () => {
+  const { registrations, harness } = await mountClient()
+  const section = registrations.find(item => item.options.name === 'settings.section')
+  const props = await hydrate(section)
+  const element = harness.render(() => section.component(props))
+
+  // The design bans details/summary here: the account list is always open.
+  assert.equal(countOf(element, node => node.type === 'details'), 0, 'no details disclosure may appear')
+  assert.equal(countOf(element, node => node.type === 'summary'), 0, 'no summary disclosure may appear')
+
+  const panels = []
+  walk(element, node => { if (node.props?.role === 'tabpanel') panels.push(node) })
+  const accountPanel = panels[0]
+  const list = []
+  walk(accountPanel, node => { if (node.type === 'ul' && String(node.props?.className || '').includes('ac-list')) list.push(node) })
+  assert.equal(list.length, 1, 'the account tab should render one flat list')
+  // Both fixture accounts are visible without expanding anything.
+  const rows = countOf(list[0], node => node.type === 'li')
+  assert.equal(rows, 2, `expected 2 account rows, got ${rows}`)
+})
+
+test('the account tab offers in-panel sign-in', async () => {
+  const { registrations, harness } = await mountClient()
+  const section = registrations.find(item => item.options.name === 'settings.section')
+  const props = await hydrate(section)
+  const element = harness.render(() => section.component(props))
+  const text = textOf(element)
+  assert.ok(/login\.open/.test(text), 'the sign-in entry is missing from the account tab')
+})
+
+test('the models tab renders flat, without a disclosure', async () => {
+  const { registrations, harness } = await mountClient()
+  const section = registrations.find(item => item.options.name === 'settings.section')
+  const props = await hydrate(section)
+  const element = harness.render(() => section.component(props))
+  const panels = []
+  walk(element, node => { if (node.props?.role === 'tabpanel') panels.push(node) })
+  const modelsPanel = panels[2]
+  assert.equal(countOf(modelsPanel, node => node.type === 'details'), 0, 'the model section must not collapse')
+  assert.ok(countOf(modelsPanel, node => node.type === 'table') === 1, 'the catalog table is missing')
+})
+
+test('the model tab renders a switch per model capability', async () => {
   const { registrations, harness } = await mountClient()
   const section = registrations.find(item => item.options.name === 'settings.section')
   const props = await hydrate(section)

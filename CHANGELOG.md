@@ -30,7 +30,34 @@
 - 新增 `scripts/probe-host.mjs` 二级验收：把插件挂到真实 `@deepseek-ai/dsh-llm` 服务上，验证三项注册可见、`DUPLICATE_ADAPTER` / `DUPLICATE_DISCOVERY` 码正确、离线失败以结构化 `AUTH` 抵达宿主、dispose 后全部撤销；`npm run verify` 现在串起 check → 239 项测试 → 10 项宿主探针。
 - 隔离 `DSH_HOME` 实跑通过：全新 headless profile 装本地包、默认模型指向 autoclaw、对假上游跑完一次真实会话（工具调用 → 工具结果 → 第二轮 → 正常终止，exit=0）。
 
-### 设置页按 CodeArts 连接插件布局重写
+### 内置登录与设置页重设计
+
+**登录（新能力）**
+
+端点全部读自已安装的 AutoClaw 客户端 `dist/main.cjs`，不是推测：
+
+| 用途 | 端点 |
+|---|---|
+| 验证码开关 | `POST /userapi/v1/agent-send-code-captcha-config` |
+| 发短信 | `POST /userapi/v1/agent-send-code` |
+| 验证码登录 | `POST /userapi/v1/agent-login` |
+| 微信 OAuth 地址 | `POST /userapi/overseasv1/zai-oauth-url` |
+| 微信换取凭据 | `POST /userapi/overseasv1/zai-oauth-login` |
+| 刷新令牌 | `POST /userapi/v1/refresh`，400002 时回落 `agent-refresh` |
+
+- 验证码当前**强制开启**（只读探测实测 `enabled:true`，`captcha_supplier:aliyun`），因此短信与微信两条路径都先取 `ali_captcha_verify_param`。
+- 验证码 SDK 从阿里云 CDN 按需加载，挂在**本插件卡片内部**，不往 `document.body` 追加节点。
+- 登录得到的凭据只在进程内持有，**不写入 AutoClaw 客户端自己的文件**——那些文件属于桌面端，插件改写会在客户端下次更新时毁掉真实会话。
+- 未登录/过期时的提示与「添加账号」重扫入口保留。
+
+**设置页重设计**
+
+- 去掉所有 `details`/`summary` 折叠：账号列表与模型表都改为平铺，一眼看全。
+- 风格改为「安静精密」：单卡片单边框、层级靠字重与间距、分隔用发丝线而非容器、数字统一 tabular。
+- 新增挂载点与焦点环、选区配色，主题变量全覆盖。
+- 组件测试补 3 项（平铺无折叠、登录入口存在、模型表不折叠）。
+
+**验收**：262 项离线测试 / 0 失败，10 项宿主探针 / 0 失败，impeccable 机械检测返回空。
 
 - 由「单页平铺 + `details` 折叠」改为**卡片 + 四 Tab**：账户 / 积分 / 模型 / 偏好。卡片头部承载标题、描述、连接状态与刷新按钮；正文是 Tab 条 + 面板。
 - 新增独立「积分」Tab：大字余额、更新时间、逐钱包明细、过期提示、上次失败与上次换号。数据全部来自既有 snapshot 字段（`wallet` / `walletStale` / `walletUpdatedAt` / `walletError` / `lastFailure` / `lastFailover`），**没有新增后端字段**。

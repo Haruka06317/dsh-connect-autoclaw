@@ -1,10 +1,11 @@
 import { discoverAccounts, usableAccount } from './accounts.js'
-import { readAccountModelCatalog } from './credential.js'
+import { readAccountModelCatalog, decodeJwtExpMs } from './credential.js'
 import { fetchModelConfig, FALLBACK_MODELS } from './adapter.js'
 import { createWalletCache } from './wallet.js'
 import { streamChat, AutoClawError } from './stream.js'
 import { normalizeFailure } from './failure.js'
 import { normalizeSettings, validateSettings, maskPhone, redact } from './settings.js'
+import * as login from './login.js'
 
 /** Plugin-owned state: no writes to AutoClaw, no tokens in public snapshots or saved settings. */
 export class AutoClawRuntime {
@@ -436,7 +437,67 @@ export class AutoClawRuntime {
     if (action === 'select') return this.selectAccount(args.accountKey)
     if (action === 'settings') {await this.scan(); return this.saveSettings(args.settings ?? args)}
     if (action === 'test') return this.test(args.model, signal)
+    if (action === 'login/config') return login.fetchCaptchaConfig({signal})
+    if (action === 'login/send-code') return login.sendLoginCode({phone:args.phone, captcha:args.captcha, signal})
+    if (action === 'login/code') return this.signInWithCode(args, signal)
+    if (action === 'login/oauth-url') return login.requestOAuthUrl({navigateUri:args.navigateUri, captcha:args.captcha, signal})
+    if (action === 'login/oauth') return this.signInWithOAuth(args, signal)
+    if (action === 'login/logout') return this.signOut(args.accountKey)
     throw new AutoClawError(`未知动作: ${action}`, 'INVALID_ACTION')
+  }
+
+  /**
+   * Sign in with an SMS code and adopt the result as a local account.
+   *
+   * The credential is held in memory for this process only. It is never written
+   * into the AutoClaw client's own files: those belong to the desktop app, and a
+   * plugin that rewrites them would corrupt the user's real session on the next
+   * client update.
+   */
+  async signInWithCode(args, signal) {
+    const credential = await login.loginWithCode({phone:args.phone, code:args.code, signal})
+    return this.adoptCredential(credential, 'sms')
+  }
+
+  async signInWithOAuth(args, signal) {
+    const credential = await login.exchangeOAuthCode({code:args.code, state:args.state, navigateUri:args.navigateUri, signal})
+    return this.adoptCredential(credential, 'wechat')
+  }
+
+  /** Merge a freshly obtained credential into the account pool and make it active. */
+  adoptCredential(credential, method) {
+    const accountKey = credential.accountId ?? credential.phone ?? `session-${Date.now()}`
+    const entry = {
+      accountKey,
+      accountId: credential.accountId,
+      phone: credential.phone,
+      label: credential.phone ? maskPhone(credential.phone) : undefined,
+      token: credential.token,
+      businessToken: credential.token,
+      inferenceToken: credential.token,
+      refreshToken: credential.refreshToken,
+      expiresAt: credential.expiresAt ?? decodeJwtExpMs(credential.token),
+      hasCredential: true,
+      active: true,
+      source: 'login',
+      loginMethod: method
+    }
+    const others = this.accounts.filter(account => account.accountKey !== accountKey).map(account => ({...account, active: false}))
+    this.replaceAccounts([entry, ...others])
+    this.activeAccountKey = accountKey
+    this.scannedAt = this.now()
+    this.forgetAccountCatalog(accountKey)
+    return this.snapshot()
+  }
+
+  /** Drop a signed-in session from the pool without touching the desktop app's files. */
+  signOut(accountKey) {
+    const key = typeof accountKey === 'string' && accountKey !== '' ? accountKey : this.activeAccountKey
+    this.accounts = this.accounts.filter(account => account.accountKey !== key)
+    if (key !== undefined) this.forgetAccountCatalog(key)
+    if (this.activeAccountKey === key) this.activeAccountKey = undefined
+    this.onModelsChanged()
+    return this.snapshot()
   }
 
   dispose() {

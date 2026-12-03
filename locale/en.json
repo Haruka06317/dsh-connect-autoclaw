@@ -108,6 +108,26 @@
     "test.success": "{model} responded in {latency} ms · {time}",
     "test.failed": "{model} test failed: {error}",
     "test.reply": "Model reply",
-    "test.latency": "{latency} ms"
+    "test.latency": "{latency} ms",
+    "login.open": "Sign in",
+    "login.title": "Sign in to AutoClaw",
+    "login.cancel": "Cancel",
+    "login.tabSms": "Phone",
+    "login.tabWechat": "WeChat",
+    "login.phone": "Phone number",
+    "login.code": "Code",
+    "login.sendCode": "Send code",
+    "login.resend": "Resend",
+    "login.captcha": "Verification",
+    "login.captchaSolve": "Complete verification",
+    "login.captchaReady": "Verified",
+    "login.submit": "Sign in",
+    "login.working": "Signing in…",
+    "login.signOut": "Sign out",
+    "login.wechatHint": "Open the link below, scan it in WeChat and confirm, then refresh here.",
+    "login.startWechat": "Get WeChat link",
+    "login.openWechat": "Open authorisation page",
+    "login.checkAgain": "Done, refresh",
+    "loginDone": "Signed in"
   }
 }
