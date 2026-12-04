@@ -377,6 +377,16 @@ window.__ModuleLoader__.load({
       .ac-page .ac-toggle[aria-checked='true'] { background: var(--dsw-alias-button-primary-fill); border-color: var(--dsw-alias-button-primary-fill); }
       .ac-toggle-knob { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--dsw-alias-bg-base); transition: transform var(--ds-transition-duration-fast) var(--ds-ease-in-out); }
       .ac-toggle[aria-checked='true'] .ac-toggle-knob { transform: translateX(16px); }
+      /* Surfaces the template does not have; values follow its scale. */
+      .ac-dialog { border: 0.5px solid var(--dsw-alias-border-l2); border-radius: var(--dsw-radius-xl, 12px); background: var(--dsw-alias-bg-layer-1); color: var(--dsw-alias-label-primary); padding: 18px; max-width: 420px; width: calc(100vw - 32px); box-shadow: var(--dsw-shadow-lv2); }
+      .ac-dialog::backdrop { background: var(--dsw-alias-bg-scrim, var(--dsw-alias-bg-layer-1)); }
+      .ac-dialog h3 { margin-bottom: 8px; }
+      .ac-reply { margin: 8px 0 0; white-space: pre-wrap; word-break: break-word; color: var(--dsw-alias-label-secondary); font-size: 12px; line-height: 1.6; max-height: 200px; overflow: auto; }
+      .ac-dock-entry { display: inline-flex; align-items: center; gap: 6px; }
+      .ac-table-wrap { margin-top: 12px; overflow-x: auto; }
+      .ac-page .ac-table-wrap:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
+      .ac-check { display: flex; align-items: center; gap: 9px; cursor: pointer; padding: 6px 0; }
+      .ac-stack { display: flex; flex-direction: column; gap: 12px; }
       @media (max-width: 620px) {
         .ac-page { padding: 16px; }
         .ac-hero { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 16px; }
@@ -686,9 +696,13 @@ window.__ModuleLoader__.load({
       return React.useSyncExternalStore(subscribe, getSnapshot, getSnapshot).active
     }
     function Style() { return h('style', null, CSS) }
+
+    // Every control below uses only the class names the ported stylesheet
+    // defines. Adding a class the CSS does not know would render an unstyled
+    // element, which is exactly what happened before this pass.
     function Button(props) {
       const variant = props.primary ? ' ac-primary' : props.danger ? ' ac-danger' : ''
-      return h('button', { type: 'button', ...props, className: 'ac-button' + variant, primary: undefined, danger: undefined }, props.children)
+      return h('button', { type: 'button', ...props, className: variant.trim(), primary: undefined, danger: undefined }, props.children)
     }
     /** 38×22 pill toggle, knob slides 16px. */
     function Switch(props) {
@@ -702,7 +716,7 @@ window.__ModuleLoader__.load({
         onClick: () => props.onChange(props.checked !== true),
       }, h('span', { className: 'ac-toggle-knob', 'aria-hidden': true }))
     }
-    function ErrorLine(props) { return props.children ? h('p', { className: 'ac-error', role: 'alert' }, props.children) : null }
+    function ErrorLine(props) { return props.children ? h('p', { className: 'ac-feedback', 'data-tone': 'error', role: 'alert' }, props.children) : null }
 
     /** Bordered section panel: heading, optional note, then content. */
     function Section({ title, note, actions, children }) {
@@ -721,15 +735,13 @@ window.__ModuleLoader__.load({
 
     /** Labelled field with 14px top spacing. */
     function Field({ id, label, children }) {
-      return h('div', { className: 'ac-field' }, h('label', { htmlFor: id }, label), children)
+      return h('div', { className: 'ac-field' }, h('label', { className: 'ac-control-label', htmlFor: id }, label), children)
     }
 
-    /** Feedback strip: tone drives the colour, a close button clears it. */
-    function FeedbackStrip({ tone, children, onDismiss }) {
+    /** Feedback strip: tone drives the colour. */
+    function FeedbackStrip({ tone, children }) {
       if (!children) return null
-      return h('div', { className: 'ac-feedback', 'data-tone': tone, role: 'status' },
-        h('span', null, children),
-        onDismiss ? h('button', { type: 'button', onClick: onDismiss, 'aria-label': 'Dismiss' }, '×') : null)
+      return h('div', { className: 'ac-feedback', 'data-tone': tone, role: 'status' }, h('span', null, children))
     }
 
     /**
@@ -813,7 +825,7 @@ window.__ModuleLoader__.load({
                 (account.label || account.phone || account.accountKey) + ' · ' + AccountStatus({ account, t, language }) + (account.active ? ' · ' + t('account.active') : '')))),
             h(Button, { onClick: () => { void store.refresh() }, disabled: busy }, t(busy ? 'account.adding' : 'account.add')))),
 
-        !snapshot.signedIn || expired(snapshot, Date.now()) ? h('p', { className: 'ac-warn' }, t('connection.loginHint')) : null,
+        !snapshot.signedIn || expired(snapshot, Date.now()) ? h('p', { className: 'ac-feedback', 'data-tone': 'error' }, t('connection.loginHint')) : null,
         snapshot.reason ? h('p', { className: 'ac-muted' }, t('connection.reason', { reason: snapshot.reason })) : null,
 
         // Account cards: avatar + identity + state badges + actions. Flat, no
@@ -875,7 +887,7 @@ window.__ModuleLoader__.load({
       }, [open])
 
       if (!open) {
-        return h('div', { className: 'ac-login-entry' },
+        return h('div', { className: '' },
           h(Button, { primary: true, disabled: busy, onClick: () => setOpen(true) }, t('login.open')))
       }
 
@@ -922,8 +934,8 @@ window.__ModuleLoader__.load({
         h('div', { className: 'ac-auth-host', ref: authIndicator.hostRef },
           h('div', { className: 'ac-auth-tabs', role: 'radiogroup', 'aria-label': t('login.title') },
             authIndicator.node,
-            h('button', { type: 'button', role: 'radio', className: 'ac-auth-option', 'aria-checked': method === 'sms', onClick: () => setMethod('sms') }, t('login.tabSms')),
-            h('button', { type: 'button', role: 'radio', className: 'ac-auth-option', 'aria-checked': method === 'wechat', onClick: () => setMethod('wechat') }, t('login.tabWechat')))),
+            h('button', { type: 'button', role: 'radio', className: '', 'aria-checked': method === 'sms', onClick: () => setMethod('sms') }, t('login.tabSms')),
+            h('button', { type: 'button', role: 'radio', className: '', 'aria-checked': method === 'wechat', onClick: () => setMethod('wechat') }, t('login.tabWechat')))),
 
         method === 'sms' ? h('div', { className: 'ac-auth-panel' },
           h(Field, { id: 'ac-phone', label: t('login.phone') },
@@ -946,7 +958,7 @@ window.__ModuleLoader__.load({
           h('p', { className: 'ac-muted' }, t('login.wechatHint')),
           url
             ? h('div', { className: 'ac-input-row' },
-              h('a', { className: 'ac-link', href: url, target: '_blank', rel: 'noreferrer noopener' }, t('login.openWechat')),
+              h('a', { className: '', href: url, target: '_blank', rel: 'noreferrer noopener' }, t('login.openWechat')),
               h(Button, { onClick: () => { void store.refresh() } }, t('login.checkAgain')))
             : h('div', { className: 'ac-actions' },
               h(Button, { primary: true, disabled: busy, onClick: () => { void startWechat() } }, t('login.startWechat')))
@@ -1017,11 +1029,11 @@ window.__ModuleLoader__.load({
       const usable = balanceUsable(state, Date.now())
       const entries = wallet && Array.isArray(wallet.visible) ? wallet.visible : []
       return h('div', { className: 'ac-stack' },
-        h('div', null, h('div', { className: 'ac-muted' }, t('credits.total')), h('div', { className: 'ac-credit-total' }, usable && wallet ? formatNumber(wallet.total, language) : '—')),
+        h('div', null, h('div', { className: 'ac-muted' }, t('credits.total')), h('div', { className: '' }, usable && wallet ? formatNumber(wallet.total, language) : '—')),
         h(ErrorLine, null, snapshot.walletError ? t('credits.error', { error: snapshot.walletError }) : ''),
-        snapshot.walletStale ? h('p', { className: 'ac-warn' }, t('credits.stale')) : null,
+        snapshot.walletStale ? h('p', { className: 'ac-feedback', 'data-tone': 'error' }, t('credits.stale')) : null,
         !usable ? h('p', { className: 'ac-muted' }, t('credits.unknown')) : null,
-        usable && entries.length ? h('dl', { className: 'ac-wallets' }, entries.map((wallet, index) => h(React.Fragment, { key: String(wallet.type) + '-' + index },
+        usable && entries.length ? h('dl', { className: '' }, entries.map((wallet, index) => h(React.Fragment, { key: String(wallet.type) + '-' + index },
           h('dt', null, wallet.name || wallet.type),
           h('dd', null, typeof wallet.view === 'string' && wallet.view.trim() !== '' ? wallet.view : typeof wallet.display === 'string' && wallet.display.trim() !== '' ? wallet.display : formatNumber(wallet.balance, language))
         ))) : usable ? h('p', { className: 'ac-muted' }, t('credits.empty')) : null,
@@ -1033,9 +1045,9 @@ window.__ModuleLoader__.load({
       const failure = state.actionError
       return h('div', { className: 'ac-stack', 'aria-live': 'polite', 'aria-atomic': false },
         state.error ? h(ErrorLine, null, t('error.request', { error: displayError(state.error, t) })) : null,
-        state.snapshot && !fresh(state, Date.now()) ? h('p', { className: 'ac-warn' }, t('connection.stale')) : null,
+        state.snapshot && !fresh(state, Date.now()) ? h('p', { className: 'ac-feedback', 'data-tone': 'error' }, t('connection.stale')) : null,
         failure && failure.action !== 'test' ? h(ErrorLine, null, t('error.' + failure.action, { error: displayError(failure, t) })) : null,
-        state.notice ? h('p', { className: 'ac-success', role: 'status' }, t(state.notice)) : null
+        state.notice ? h('p', { className: '', role: 'status' }, t(state.notice)) : null
       )
     }
     function ModelEditor({ state, store, dirty, snapshot, draft, update, disabled, t, language }) {
@@ -1056,13 +1068,13 @@ window.__ModuleLoader__.load({
       // Flat section: the whole catalog is visible at once, no disclosure widget.
       return h('div', { className: 'ac-section' },
         h('div', { className: 'ac-section-head' },
-          h('h3', { className: 'ac-section-title' }, t('models.title', { count: snapshot.models.length })),
-          h('span', { className: 'ac-list-meta' },
+          h('h3', { className: '' }, t('models.title', { count: snapshot.models.length })),
+          h('span', { className: '' },
             (['remote', 'local', 'fallback'].includes(catalog.source) ? t('catalog.' + catalog.source) : '—')
             + (catalog.updatedAt ? ' · ' + t('catalog.updated', { time: formatTime(catalog.updatedAt, language) }) : ''))),
         h('div', { className: 'ac-stack' },
           h(ErrorLine, null, catalog.error ? t('catalog.error', { error: catalog.error }) : ''),
-          snapshot.models.length ? h('div', { className: 'ac-table-wrap' }, h('table', { className: 'ac-table' },
+          snapshot.models.length ? h('div', { className: 'ac-table-wrap' }, h('table', { className: '' },
             h('thead', null, h('tr', null, ['name', 'enabled', 'images', 'context', 'test'].map(key => h('th', { key, scope: 'col' }, t('models.' + key))))),
             h('tbody', null, snapshot.models.map(model => {
               const enabledNow = !draft.disabledModels.includes(model.id)
@@ -1076,20 +1088,20 @@ window.__ModuleLoader__.load({
                 h('td', null, h(Switch, { label: t('models.enableLabel', { model: model.name || model.id }), checked: enabledNow, disabled, onChange: value => update('disabledModels', toggleId(draft.disabledModels, model.id, value)) })),
                 h('td', { className: 'ac-input-types' }, model.supportsImage ? h(Switch, { label: t('models.imageLabel', { model: model.name || model.id }), checked: !draft.imageDisabledModels.includes(model.id), disabled, onChange: value => update('imageDisabledModels', toggleId(draft.imageDisabledModels, model.id, value)) }) : h('span', { className: 'ac-muted' }, t('models.noImages'))),
                 h('td', null, h('input', {
-                  type: 'number', className: 'ac-field ac-context', min: 8192, max: 2097152, step: 1, inputMode: 'numeric',
+                  type: 'number', className: 'ac-field', min: 8192, max: 2097152, step: 1, inputMode: 'numeric',
                   'aria-label': t('models.contextLabel', { model: model.name || model.id }), 'aria-describedby': helpId,
                   placeholder: typeof model.contextWindow === 'number' ? String(model.contextWindow) : '—',
                   value: draft.contextOverrides[model.id] === undefined ? '' : draft.contextOverrides[model.id], disabled,
                   onChange: event => update('contextOverrides', { ...draft.contextOverrides, [model.id]: event.target.value }),
                 })),
-                h('td', { className: 'ac-test-cell' },
+                h('td', { className: '' },
                   h(Button, {
                     onClick: event => { trigger.current = event.currentTarget; setConfirming(model.id) },
                     disabled: dirty || !enabledNow || state.action !== null || !connected(state, Date.now()),
                     title: dirty ? t('test.savedModels') : state.action === 'test' ? t('test.busy') : undefined,
                   }, t(testing ? 'test.running' : 'models.test')),
                   rowResult && !testing ? rowResult.ok
-                    ? h('div', { className: 'ac-success ac-test-latency', title: t('test.success', { model: rowResult.model, latency: formatNumber(rowResult.latencyMs, language), time: formatTime(rowResult.testedAt, language) }) }, t('test.latency', { latency: formatNumber(rowResult.latencyMs, language) }))
+                    ? h('div', { className: 'ac-feedback ac-muted', 'data-tone': 'ok' }, t('test.latency', { latency: formatNumber(rowResult.latencyMs, language) }))
                     : h(ErrorLine, null, t('test.failed', { model: rowResult.model, error: displayError({ message: rowResult.error || '—', code: rowResult.code }, t) }))
                     : null,
                   testFailure && runningModel === model.id && !testing ? h(ErrorLine, null, t('test.failed', { model: model.id, error: displayError(testFailure, t) })) : null
@@ -1097,8 +1109,8 @@ window.__ModuleLoader__.load({
               )
             }))
           )) : h('p', { className: 'ac-muted' }, t('models.empty')),
-          h('p', { id: helpId, className: 'ac-help' }, t('models.contextHelp')),
-          dirty ? h('p', { className: 'ac-help' }, t('test.savedModels')) : null
+          h('p', { id: helpId, className: '' }, t('models.contextHelp')),
+          dirty ? h('p', { className: '' }, t('test.savedModels')) : null
         ),
         confirmModel ? h(TestConfirmDialog, { model: confirmModel, t, trigger, close: () => setConfirming(null), confirm: () => startTest(confirmModel.id) }) : null
       )
@@ -1129,15 +1141,15 @@ window.__ModuleLoader__.load({
           if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) close()
         },
       }, h('div', { className: 'ac-stack' },
-        h('h3', { id: titleId, className: 'ac-title' }, t('test.confirmTitle', { model: model.name || model.id })),
+        h('h3', { id: titleId, className: '' }, t('test.confirmTitle', { model: model.name || model.id })),
         receipt ? h('div', { className: 'ac-stack', 'aria-live': 'polite' },
           receipt.ok
-            ? h('p', { className: 'ac-success' }, t('test.success', { model: receipt.model, latency: formatNumber(receipt.latencyMs), time: formatTime(receipt.testedAt) }))
+            ? h('p', { className: 'ac-feedback', 'data-tone': 'ok' }, t('test.success', { model: receipt.model, latency: formatNumber(receipt.latencyMs), time: formatTime(receipt.testedAt) }))
             : h(ErrorLine, null, t('test.failed', { model: receipt.model, error: displayError({ message: receipt.error || '—', code: receipt.code }, t) })),
           receipt.reply ? h('pre', { id: replyId, className: 'ac-reply', 'aria-label': t('test.reply') }, receipt.reply) : null,
           h('div', { className: 'ac-actions' }, h(Button, { autoFocus: true, onClick: close }, t('close')))
         ) : h(React.Fragment, null,
-          h('p', { id: noticeId, className: 'ac-warn' }, typeof model.creditCostFactor === 'number'
+          h('p', { id: noticeId, className: '' }, typeof model.creditCostFactor === 'number'
             ? t('test.costNote', { model: model.name || model.id, factor: model.creditCostFactor })
             : t('test.costUnknown')),
           h('div', { className: 'ac-actions' },
@@ -1158,14 +1170,14 @@ window.__ModuleLoader__.load({
       const indicator = useSlidingIndicator(index, tabs.length)
       const move = step => onSelect(tabs[(index + step + tabs.length) % tabs.length].id)
       return h('div', { className: 'ac-tabs-host', ref: indicator.hostRef },
-        h('div', { className: 'ac-tabs-root' },
+        h('div', { className: '' },
           h('div', { className: 'ac-tabs', role: 'tablist', 'aria-label': t('section.label') },
             indicator.node,
             tabs.map(tab => h('button', {
               key: tab.id,
               type: 'button',
               role: 'tab',
-              className: 'ac-tab',
+              className: '',
               id: `${baseId}-${tab.id}-tab`,
               'aria-selected': tab.id === active,
               'aria-controls': `${baseId}-${tab.id}-panel`,
@@ -1211,10 +1223,10 @@ window.__ModuleLoader__.load({
             h('div', { className: 'ac-stat' },
               h('strong', null, wallet && wallet.hasSubscription ? t('credits.subscription') : '—'),
               h('span', { className: 'ac-muted' }, t('credits.subscription')))),
-          snapshot.walletStale ? h('p', { className: 'ac-warn' }, t('credits.stale')) : null,
+          snapshot.walletStale ? h('p', { className: 'ac-feedback', 'data-tone': 'error' }, t('credits.stale')) : null,
           snapshot.walletError ? h(ErrorLine, null, t('credits.error', { error: snapshot.walletError })) : null,
           wallets.length
-            ? h('dl', { className: 'ac-wallets' }, wallets.map((entry, position) => h(React.Fragment, { key: String(entry.type) + '-' + position },
+            ? h('dl', { className: '' }, wallets.map((entry, position) => h(React.Fragment, { key: String(entry.type) + '-' + position },
             h('dt', null, entry.name || entry.type || '—'),
             h('dd', null, entry.view || formatNumber(entry.balance, language)))))
           : h('p', { className: 'ac-muted' }, t('credits.empty'))),
@@ -1297,19 +1309,19 @@ window.__ModuleLoader__.load({
             h('label', { className: 'ac-check' }, h(Switch, { label: t('settings.composerCredits'), checked: draftState.value.showComposerCredits, disabled, onChange: value => update('showComposerCredits', value) }), h('span', null, t('settings.composerCredits'))),
             h('div', { className: 'ac-row' },
               h('label', { htmlFor: positionId }, t('settings.creditsPosition')),
-              h('select', { id: positionId, className: 'ac-field ac-select', value: draftState.value.creditsPosition, disabled: disabled || !draftState.value.showComposerCredits, onChange: event => update('creditsPosition', event.target.value) },
+              h('select', { id: positionId, className: 'ac-field', value: draftState.value.creditsPosition, disabled: disabled || !draftState.value.showComposerCredits, onChange: event => update('creditsPosition', event.target.value) },
                 h('option', { value: 'input' }, t('settings.creditsPosition.input')),
                 h('option', { value: 'below' }, t('settings.creditsPosition.below')))),
             h('div', { className: 'ac-row' },
               h('label', { htmlFor: intervalId }, t('settings.refreshInterval')),
               h('input', {
-                id: intervalId, className: 'ac-field ac-interval', type: 'number', min: 15, max: 600, step: 1, inputMode: 'numeric',
+                id: intervalId, className: 'ac-field', type: 'number', min: 15, max: 600, step: 1, inputMode: 'numeric',
                 'aria-describedby': intervalHelp,
                 'aria-invalid': validation !== null && (Number(draftState.value.refreshIntervalSeconds) < 15 || Number(draftState.value.refreshIntervalSeconds) > 600),
                 disabled, value: draftState.value.refreshIntervalSeconds,
                 onChange: event => update('refreshIntervalSeconds', event.target.value),
               })),
-            h('p', { id: intervalHelp, className: 'ac-help' }, t('settings.refreshHelp')),
+            h('p', { id: intervalHelp, className: '' }, t('settings.refreshHelp')),
             h(ErrorLine, null, validation)
           ) : h('p', { className: 'ac-muted' }, t('loading')),
         },
@@ -1332,7 +1344,7 @@ window.__ModuleLoader__.load({
         state.loading && !snapshot ? h('p', { className: 'ac-muted', role: 'status' }, t('loading')) : null,
         state.error && !snapshot ? h(Button, { onClick: () => { void store.load() }, disabled: state.loading }, t('retry')) : null,
         h(Feedback, { state, t }),
-        !snapshot || snapshot.canSave ? null : h('p', { className: 'ac-warn' }, t('settings.readOnly')),
+        !snapshot || snapshot.canSave ? null : h('p', { className: 'ac-feedback', 'data-tone': 'error' }, t('settings.readOnly')),
         snapshot ? h(Tabs, { tabs, active: tab, onSelect: setTab, t }) : null,
         draftState ? h('div', { className: 'ac-actions' },
           h('span', { className: 'ac-muted', role: 'status' }, dirty ? t('unsaved') : ''),
@@ -1363,11 +1375,11 @@ window.__ModuleLoader__.load({
           if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) close()
         },
       }, h('div', { className: 'ac-stack' },
-        h('div', { className: 'ac-head' }, h('h3', { id: titleId, className: 'ac-title' }, t('credits.open')), h(Button, { autoFocus: true, onClick: close }, t('close'))),
+        h('div', { className: 'ac-head' }, h('h3', { id: titleId, className: '' }, t('credits.open')), h(Button, { autoFocus: true, onClick: close }, t('close'))),
         h(StatusTag, { state, t }),
         h(Feedback, { state, t }),
         state.snapshot && state.snapshot.account ? h('p', { className: 'ac-muted' }, state.snapshot.account.label || state.snapshot.account.phone || state.snapshot.account.accountKey) : null,
-        state.snapshot && (!state.snapshot.signedIn || expired(state.snapshot, Date.now())) ? h('p', { className: 'ac-warn' }, t('connection.loginHint')) : null,
+        state.snapshot && (!state.snapshot.signedIn || expired(state.snapshot, Date.now())) ? h('p', { className: 'ac-feedback', 'data-tone': 'error' }, t('connection.loginHint')) : null,
         h(Credits, { state, t, language }),
         h('p', { className: 'ac-muted' }, t('credits.settingsHint')),
         h(Button, { onClick: () => { void store.refresh() }, disabled: state.action !== null }, t(state.action === 'refresh' ? 'refreshing' : 'refresh'))
