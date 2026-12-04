@@ -276,7 +276,122 @@ window.__ModuleLoader__.load({
   }
 }
 
-    const CSS = `.ac-page{box-sizing:border-box;width:100%;max-width:980px;margin:0 auto;padding:24px;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;line-height:1.6;font-variant-numeric:tabular-nums}.ac-page *{box-sizing:border-box}.ac-page ::selection{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-2)}.ac-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:20px;border:.5px solid var(--dsw-alias-settings-card-stroke);border-radius:var(--dsw-radius-panel,12px);background:var(--dsw-alias-bg-layer-1);box-shadow:var(--dsw-shadow-lv1)}.ac-head,.ac-section-head,.ac-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ac-head{justify-content:space-between}.ac-page h2{margin:0;font-size:20px;line-height:28px;font-weight:600;text-wrap:balance}.ac-page h3{margin:0;font-size:14px;font-weight:600}.ac-page p{margin:6px 0 0}.ac-muted{color:var(--dsw-alias-label-secondary);font-size:12px;margin:0}.ac-help{color:var(--dsw-alias-label-secondary);font-size:12px;margin:6px 0 0}.ac-error{color:var(--dsw-alias-state-error-primary);font-size:12px;margin:6px 0 0}.ac-warn{color:var(--dsw-alias-state-warn-primary);font-size:12px;margin:6px 0 0}.ac-success{color:var(--dsw-alias-state-success-primary);font-size:12px;margin:6px 0 0}.ac-status{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border:.5px solid var(--dsw-alias-border-l2);border-radius:999px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);font-size:12px;white-space:nowrap}.ac-status::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}.ac-status[data-state=connected]{color:var(--dsw-alias-state-success-primary)}.ac-status[data-state=expired],.ac-status[data-state=unavailable]{color:var(--dsw-alias-state-warn-primary)}.ac-link-map{display:flex;align-items:center;justify-content:flex-end}.ac-link-node{display:grid;justify-items:center;gap:7px;color:var(--dsw-alias-label-secondary);font-size:11px;white-space:nowrap}.ac-link-dot{width:11px;height:11px;border:2px solid var(--dsw-alias-border-l3);border-radius:50%;background:var(--dsw-alias-bg-base)}.ac-link-node:first-child .ac-link-dot{border-color:var(--dsw-alias-brand-primary);background:var(--dsw-alias-brand-primary)}.ac-link-line{width:34px;height:1px;margin-bottom:21px;background:var(--dsw-alias-border-l3)}.ac-tabs-host{position:relative;margin-top:16px}.ac-page .ac-tabs{position:relative;display:flex;align-items:stretch;gap:2px;width:100%;padding:4px;border:.5px solid var(--dsw-alias-border-l2);border-radius:999px;background:var(--dsw-alias-bg-layer-2)}.ac-page .ac-tabs>button{position:relative;z-index:1;flex:1 1 0;min-width:0;min-height:32px;padding:4px 10px;border:0;border-radius:999px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:13px;text-align:center;white-space:nowrap;cursor:pointer;transition:color var(--ds-transition-duration-fast,120ms) var(--ds-ease-in-out,ease)}.ac-page .ac-tabs>button:hover{color:var(--dsw-alias-label-primary);background:transparent}.ac-page .ac-tabs>button[aria-selected=true]{color:var(--dsw-alias-label-primary);font-weight:600}.ac-slide-indicator{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:var(--dsw-alias-bg-base);box-shadow:var(--dsw-shadow-lv1);pointer-events:none;transition:transform var(--ds-transition-duration-fast,120ms) var(--ds-ease-in-out,ease),width var(--ds-transition-duration-fast,120ms) var(--ds-ease-in-out,ease),opacity var(--ds-transition-duration-fast,120ms) var(--ds-ease-in-out,ease)}.ac-panel[hidden]{display:none}.ac-section{margin-top:16px;padding:18px;border:.5px solid var(--dsw-alias-settings-card-stroke);border-radius:var(--dsw-radius-xl,12px);background:var(--dsw-alias-bg-layer-1);box-shadow:var(--dsw-shadow-lv1)}.ac-section-head{justify-content:space-between}.ac-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,280px);gap:8px 16px;align-items:center;padding:12px 0;border-bottom:.5px solid var(--dsw-alias-settings-card-stroke)}.ac-row:last-child{border-bottom:0}.ac-row-label{color:var(--dsw-alias-label-primary)}.ac-row-hint{margin-top:2px}.ac-field{margin-top:14px}.ac-field label,.ac-control-label{display:block;margin-bottom:5px;color:var(--dsw-alias-label-secondary)}.ac-input-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.ac-page input,.ac-page select{width:100%;min-width:0;min-height:34px;padding:6px 10px;border:.5px solid var(--dsw-alias-border-l3);border-radius:var(--dsw-radius-md,6px);background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);caret-color:var(--dsw-alias-brand-primary);font:inherit}.ac-page input::placeholder{color:var(--dsw-alias-label-secondary);opacity:1}.ac-page button{min-height:32px;padding:5px 12px;border:.5px solid var(--dsw-alias-border-l3);border-radius:var(--dsw-radius-md,6px);background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;white-space:nowrap;cursor:pointer;transition:background var(--ds-transition-duration-fast,120ms) var(--ds-ease-in-out,ease),border-color var(--ds-transition-duration-fast,120ms) var(--ds-ease-in-out,ease),color var(--ds-transition-duration-fast,120ms) var(--ds-ease-in-out,ease)}.ac-page button:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover)}.ac-page button:disabled,.ac-page input:disabled,.ac-page select:disabled{opacity:.55;cursor:default}.ac-page :is(input,select,button):focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}.ac-page button.ac-primary{color:var(--dsw-alias-label-primary-inverted);background:var(--dsw-alias-button-primary-fill);border-color:var(--dsw-alias-button-primary-fill)}.ac-page button.ac-primary:hover:not(:disabled){background:var(--dsw-alias-button-primary-hover)}.ac-page button.ac-danger{color:var(--dsw-alias-state-error-primary);border-color:var(--dsw-alias-state-error-primary)}.ac-actions{justify-content:flex-end;margin-top:16px}.ac-page .ac-toggle{position:relative;width:38px;min-height:22px;height:22px;padding:0;border-radius:999px;background:var(--dsw-alias-bg-layer-2);flex:none}.ac-page .ac-toggle[aria-checked=true]{background:var(--dsw-alias-button-primary-fill);border-color:var(--dsw-alias-button-primary-fill)}.ac-toggle-knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--dsw-alias-bg-base);transition:transform var(--ds-transition-duration-fast,120ms) var(--ds-ease-in-out,ease)}.ac-toggle[aria-checked=true] .ac-toggle-knob{transform:translateX(16px)}.ac-page .ac-feedback{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;margin-top:12px;padding:10px 12px;border:.5px solid var(--dsw-alias-settings-card-stroke);border-radius:var(--dsw-radius-md,6px);background:var(--dsw-alias-bg-layer-1);overflow-wrap:anywhere}.ac-feedback[data-tone=error]{color:var(--dsw-alias-state-error-primary)}.ac-feedback[data-tone=ok]{color:var(--dsw-alias-state-success-primary)}.ac-auth-host{position:relative;margin-top:14px}.ac-page .ac-auth-tabs{position:relative;display:flex;align-items:stretch;gap:2px;width:100%;padding:4px;border:.5px solid var(--dsw-alias-border-l3);border-radius:999px;background:var(--dsw-alias-bg-layer-2)}.ac-page .ac-auth-tabs>button{position:relative;z-index:1;flex:1 1 0;min-width:0;min-height:30px;padding:3px 10px;border:0;border-radius:999px;background:transparent;color:var(--dsw-alias-label-secondary);text-align:center}.ac-page .ac-auth-tabs>button:hover{background:transparent}.ac-page .ac-auth-tabs>button[aria-checked=true]{color:var(--dsw-alias-label-primary);font-weight:600}.ac-auth-panel{padding-top:12px}.ac-accounts{display:grid;gap:10px;margin-top:12px}.ac-account-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;align-items:start;padding:12px;border:.5px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-md,6px);background:var(--dsw-alias-bg-base)}.ac-account-card[data-active=true]{border-color:var(--dsw-alias-brand-primary)}.ac-account-avatar{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);font-size:13px;font-weight:600}.ac-account-card[data-active=true] .ac-account-avatar{background:var(--dsw-alias-button-primary-fill);color:var(--dsw-alias-label-primary-inverted)}.ac-account-name{font-size:13px;overflow-wrap:anywhere}.ac-account-meta{margin-top:2px;color:var(--dsw-alias-label-secondary);font-size:12px}.ac-account-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ac-badge{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border:.5px solid var(--dsw-alias-border-l2);border-radius:999px;color:var(--dsw-alias-label-secondary);font-size:11px;white-space:nowrap}.ac-badge[data-tone=active]{border-color:var(--dsw-alias-brand-primary);color:var(--dsw-alias-label-primary)}.ac-badge[data-tone=warn]{color:var(--dsw-alias-state-warn-primary)}.ac-account-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.ac-accounts-empty{display:grid;justify-items:center;gap:6px;margin-top:12px;padding:20px 16px;border:.5px dashed var(--dsw-alias-border-l3);border-radius:var(--dsw-radius-md,6px);color:var(--dsw-alias-label-secondary);text-align:center}.ac-table-wrap{margin-top:12px;overflow-x:auto}.ac-page .ac-table-wrap:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}.ac-page table{width:max-content;min-width:100%;border-collapse:collapse;text-align:left;font-size:12px}.ac-page th{padding:8px 10px 8px 0;color:var(--dsw-alias-label-secondary);font-weight:500;white-space:nowrap}.ac-page td{padding:10px 10px 10px 0;border-top:.5px solid var(--dsw-alias-settings-card-stroke);vertical-align:middle}.ac-page :is(th,td):last-child{padding-right:0}.ac-model-name{font-size:13px;white-space:nowrap}.ac-model-id{color:var(--dsw-alias-label-tertiary);font-family:var(--dsh-font-family-code-default);font-size:11px;overflow-wrap:anywhere}.ac-input-types{white-space:nowrap}.ac-context{min-width:110px}.ac-interval{min-width:84px}.ac-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}.ac-stat{padding:10px 0;border-top:.5px solid var(--dsw-alias-settings-card-stroke)}.ac-stat strong{display:block;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}.ac-wallets{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:12px 0 0;font-size:12px;line-height:18px}.ac-wallets dt{color:var(--dsw-alias-label-secondary)}.ac-wallets dd{margin:0;color:var(--dsw-alias-label-primary);text-align:right;font-variant-numeric:tabular-nums}.ac-dialog{border:.5px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-xl,12px);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);padding:18px;max-width:420px;width:calc(100vw - 32px);box-shadow:var(--dsw-shadow-lv2)}.ac-dialog::backdrop{background:var(--dsw-alias-bg-scrim,var(--dsw-alias-bg-layer-1))}.ac-reply{margin:0;white-space:pre-wrap;word-break:break-word;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:18px;max-height:200px;overflow:auto}.ac-test-latency{color:var(--dsw-alias-label-secondary);font-size:11px}.ac-dock-entry{display:inline-flex;align-items:center;gap:6px}.ac-captcha-mount{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483647}@media (max-width:620px){.ac-page{padding:16px}.ac-hero{grid-template-columns:minmax(0,1fr);gap:18px;padding:16px}.ac-link-map{justify-content:flex-start}.ac-head{align-items:flex-start}.ac-section{padding:14px}.ac-row{grid-template-columns:minmax(0,1fr)}.ac-account-card{grid-template-columns:auto minmax(0,1fr)}.ac-account-actions{grid-column:1/-1;justify-content:flex-start}.ac-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ac-page .ac-tabs>button{padding:4px 6px;font-size:13px}.ac-actions{justify-content:flex-start}}@media (prefers-reduced-motion:reduce){.ac-page *{animation:none!important;transition:none!important}}`
+    const CSS = `
+      .ac-page { box-sizing: border-box; width: 100%; max-width: 980px; margin: 0 auto; padding: 24px; color: var(--dsw-alias-label-primary); font: inherit; font-size: 13px; line-height: 1.6; }
+      .ac-page * { box-sizing: border-box; }
+      .ac-page ::selection { color: var(--dsw-alias-label-primary); background: var(--dsw-alias-bg-layer-2); }
+      .ac-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 20px; border: 0.5px solid var(--dsw-alias-settings-card-stroke); border-radius: var(--dsw-radius-panel, 12px); background: var(--dsw-alias-bg-layer-1); box-shadow: var(--dsw-shadow-lv1); }
+      .ac-head, .ac-section-head, .ac-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .ac-head { justify-content: space-between; }
+      .ac-page h2 { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; text-wrap: balance; }
+      .ac-page h3 { margin: 0; font-size: 14px; font-weight: 600; }
+      .ac-page p { margin: 6px 0 0; }
+      .ac-muted { color: var(--dsw-alias-label-secondary); font-size: 12px; }
+      .ac-status { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: 999px; background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-secondary); font-size: 12px; white-space: nowrap; }
+      .ac-status::before, .ac-state-dot { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+      .ac-link-map { display: flex; align-items: center; justify-content: flex-end; }
+      .ac-link-node { display: grid; justify-items: center; gap: 7px; color: var(--dsw-alias-label-secondary); font-size: 11px; white-space: nowrap; }
+      .ac-link-dot { width: 11px; height: 11px; border: 2px solid var(--dsw-alias-border-l3); border-radius: 50%; background: var(--dsw-alias-bg-base); }
+      .ac-link-node:first-child .ac-link-dot { border-color: var(--dsw-alias-brand-primary); background: var(--dsw-alias-brand-primary); }
+      .ac-link-line { width: 34px; height: 1px; margin-bottom: 21px; background: var(--dsw-alias-border-l3); }
+      /* Centred pill tabs: one sliding indicator behind four equal-width buttons. */
+      .ac-slide-indicator { position: absolute; top: 4px; bottom: 4px; left: 0; border-radius: 999px; background: var(--dsw-alias-bg-base); box-shadow: var(--dsw-shadow-lv1); pointer-events: none; transition: transform var(--ds-transition-duration-fast) var(--ds-ease-in-out), width var(--ds-transition-duration-fast) var(--ds-ease-in-out), opacity var(--ds-transition-duration-fast) var(--ds-ease-in-out); }
+      .ac-tabs-host { position: relative; margin-top: 16px; }
+      .ac-page .ac-tabs { position: relative; display: flex; align-items: stretch; gap: 2px; width: 100%; padding: 4px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: 999px; background: var(--dsw-alias-bg-layer-2); }
+      .ac-page .ac-tabs > button { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; min-height: 32px; padding: 4px 10px; border: 0; border-radius: 999px; background: transparent; color: var(--dsw-alias-label-secondary); font: inherit; font-size: 13px; text-align: center; white-space: nowrap; cursor: pointer; transition: color var(--ds-transition-duration-fast) var(--ds-ease-in-out); }
+      .ac-page .ac-tabs > button:hover { color: var(--dsw-alias-label-primary); background: transparent; }
+      .ac-page .ac-tabs > button:hover, .ac-page .ac-tabs > button:focus-visible { background: transparent; }
+      .ac-page .ac-tabs > button[aria-selected='true'] { color: var(--dsw-alias-label-primary); font-weight: 600; }
+      .ac-page .ac-tabs > button[aria-selected='true']:hover { background: transparent; }
+      .ac-panel[hidden], .ac-panel[data-state='inactive'] { display: none; }
+      .ac-section { margin-top: 16px; padding: 18px; border: 0.5px solid var(--dsw-alias-settings-card-stroke); border-radius: var(--dsw-radius-xl, 12px); background: var(--dsw-alias-bg-layer-1); box-shadow: var(--dsw-shadow-lv1); }
+      .ac-section-head { justify-content: space-between; }
+      .ac-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(160px, 280px); gap: 8px 16px; align-items: center; padding: 12px 0; border-bottom: 0.5px solid var(--dsw-alias-settings-card-stroke); }
+      .ac-row:last-child { border-bottom: 0; }
+      .ac-row-label { color: var(--dsw-alias-label-primary); }
+      .ac-page .ac-row-hint { margin-top: 2px; }
+      .ac-field { margin-top: 14px; }
+      .ac-field label, .ac-control-label { display: block; margin-bottom: 5px; color: var(--dsw-alias-label-secondary); }
+      .ac-input-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+      .ac-page input, .ac-page select { width: 100%; min-width: 0; min-height: 34px; padding: 6px 10px; border: 0.5px solid var(--dsw-alias-border-l3); border-radius: var(--dsw-radius-md, 6px); background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-primary); caret-color: var(--dsw-alias-brand-primary); font: inherit; }
+      .ac-page input::placeholder { color: var(--dsw-alias-label-secondary); opacity: 1; }
+      /* Native checkboxes keep their own painting: a custom background paints over the tick. */
+      .ac-page input[type='checkbox'] { width: 18px; min-height: 18px; margin: 0; padding: 0; border: 0; background: none; accent-color: var(--dsw-alias-button-primary-fill); }
+      .ac-page input[type='checkbox']:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
+      .ac-page button { min-height: 32px; padding: 5px 12px; border: 0.5px solid var(--dsw-alias-border-l3); border-radius: var(--dsw-radius-md, 6px); background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-primary); font: inherit; white-space: nowrap; cursor: pointer; transition: background var(--ds-transition-duration-fast) var(--ds-ease-in-out), border-color var(--ds-transition-duration-fast) var(--ds-ease-in-out), color var(--ds-transition-duration-fast) var(--ds-ease-in-out); }
+      .ac-page button:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); }
+      .ac-page button:disabled, .ac-page input:disabled, .ac-page select:disabled { opacity: .55; cursor: default; }
+      .ac-page :is(input, select, button, summary):focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
+      .ac-page button.ac-primary { color: var(--dsw-alias-label-primary-inverted); background: var(--dsw-alias-button-primary-fill); border-color: var(--dsw-alias-button-primary-fill); }
+      .ac-page button.ac-primary:hover:not(:disabled) { background: var(--dsw-alias-button-primary-hover); }
+      .ac-actions { justify-content: flex-end; margin-top: 16px; }
+      .ac-page .ac-feedback { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; margin-top: 12px; padding: 10px 12px; border: 0.5px solid var(--dsw-alias-settings-card-stroke); border-radius: var(--dsw-radius-md, 6px); background: var(--dsw-alias-bg-layer-1); overflow-wrap: anywhere; }
+      .ac-feedback[data-tone='error'] { color: var(--dsw-alias-state-error-primary); }
+      .ac-feedback[data-tone='ok'] { color: var(--dsw-alias-state-success-primary); }
+      .ac-auth-host { position: relative; margin-top: 14px; }
+      .ac-page .ac-auth-tabs { position: relative; display: flex; align-items: stretch; gap: 2px; width: 100%; padding: 4px; border: 0.5px solid var(--dsw-alias-border-l3); border-radius: 999px; background: var(--dsw-alias-bg-layer-2); }
+      .ac-page .ac-auth-tabs > button { position: relative; z-index: 1; flex: 1 1 0; min-width: 0; min-height: 30px; padding: 3px 10px; border: 0; border-radius: 999px; background: transparent; color: var(--dsw-alias-label-secondary); text-align: center; }
+      .ac-page .ac-auth-tabs > button:hover { background: transparent; }
+      .ac-page .ac-auth-tabs > button[aria-checked='true'] { color: var(--dsw-alias-label-primary); font-weight: 600; }
+      .ac-toast-viewport { position: static; list-style: none; margin: 0; padding: 0; }
+      .ac-toast-close { min-height: 24px; padding: 0 6px; border: 0; background: transparent; color: var(--dsw-alias-label-secondary); font-size: 14px; line-height: 1; }
+      .ac-qr { display: grid; place-items: center; width: 180px; height: 180px; margin-top: 14px; padding: 16px; border: 0.5px dashed var(--dsw-alias-border-l3); border-radius: var(--dsw-radius-md, 6px); background: var(--dsw-alias-bg-base); color: var(--dsw-alias-label-secondary); text-align: center; }
+      .ac-tooltip { z-index: 1; max-width: 320px; padding: 8px 10px; border: 0.5px solid var(--dsw-alias-border-l3); border-radius: var(--dsw-radius-md, 6px); background: var(--dsw-alias-bg-overlay); color: var(--dsw-alias-label-primary); box-shadow: var(--dsw-shadow-lv2); font-size: 12px; }
+      .ac-auth-panel { padding-top: 12px; animation: ac-panel-in var(--ds-transition-duration-fast) var(--ds-ease-in-out); }
+      @keyframes ac-panel-in { from { opacity: 0; transform: translateY(4px) } to { opacity: 1; transform: none } }
+      /* Account cards: one card per account with a state badge. */
+      .ac-accounts { display: grid; gap: 10px; margin-top: 12px; }
+      .ac-account-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px 12px; align-items: start; padding: 12px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: var(--dsw-radius-md, 6px); background: var(--dsw-alias-bg-base); }
+      .ac-account-card[data-active='true'] { border-color: var(--dsw-alias-brand-primary); }
+      .ac-account-avatar { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--dsw-alias-bg-layer-2); color: var(--dsw-alias-label-primary); font-size: 13px; font-weight: 600; }
+      .ac-account-card[data-active='true'] .ac-account-avatar { background: var(--dsw-alias-button-primary-fill); color: var(--dsw-alias-label-primary-inverted); }
+      .ac-account-name { font-size: 13px; overflow-wrap: anywhere; }
+      .ac-account-meta { margin-top: 2px; color: var(--dsw-alias-label-secondary); font-size: 12px; }
+      .ac-account-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+      .ac-badge { display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: 999px; color: var(--dsw-alias-label-secondary); font-size: 11px; white-space: nowrap; }
+      .ac-badge[data-tone='active'] { border-color: var(--dsw-alias-brand-primary); color: var(--dsw-alias-label-primary); }
+      .ac-badge[data-tone='warn'] { color: var(--dsw-alias-state-warn-primary); }
+      .ac-account-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+      .ac-account-rename { display: flex; gap: 6px; margin-top: 8px; grid-column: 1 / -1; }
+      .ac-account-rename input { min-height: 30px; }
+      .ac-account-confirm { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 10px; border: 0.5px solid var(--dsw-alias-state-error-primary); border-radius: var(--dsw-radius-md, 6px); }
+      .ac-account-confirm p { margin: 0; flex: 1 1 160px; color: var(--dsw-alias-state-error-primary); font-size: 12px; }
+      .ac-page button.ac-danger { color: var(--dsw-alias-state-error-primary); border-color: var(--dsw-alias-state-error-primary); }
+      .ac-page button.ac-danger:hover:not(:disabled) { background: var(--dsw-alias-interactive-bg-hover); }
+      .ac-accounts-empty { display: grid; justify-items: center; gap: 6px; margin-top: 12px; padding: 20px 16px; border: 0.5px dashed var(--dsw-alias-border-l3); border-radius: var(--dsw-radius-md, 6px); color: var(--dsw-alias-label-secondary); text-align: center; }
+      .ac-table-wrap { margin-top: 12px; overflow-x: auto; }
+      .ac-page .ac-table-wrap:focus-visible { outline: 2px solid var(--dsw-alias-brand-primary); outline-offset: 2px; }
+      .ac-page table { width: max-content; min-width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; }
+      .ac-page th { padding: 8px 10px 8px 0; color: var(--dsw-alias-label-secondary); font-weight: 500; white-space: nowrap; }
+      .ac-page td { padding: 10px 10px 10px 0; border-top: 0.5px solid var(--dsw-alias-settings-card-stroke); vertical-align: middle; }
+      .ac-page :is(th, td):last-child { padding-right: 0; }
+      .ac-model-name { font-size: 13px; white-space: nowrap; }
+      .ac-input-types { white-space: nowrap; }
+      .ac-model-id { color: var(--dsw-alias-label-tertiary); font-family: var(--dsh-font-family-code-default); font-size: 11px; overflow-wrap: anywhere; }
+      .ac-alias { min-width: 130px; }
+      .ac-reasoning { min-width: 96px; }
+      .ac-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+      .ac-stat { padding: 10px 0; border-top: 0.5px solid var(--dsw-alias-settings-card-stroke); }
+      .ac-stat strong { display: block; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+      .ac-page .ac-toggle { position: relative; width: 38px; min-height: 22px; height: 22px; padding: 0; border-radius: 999px; background: var(--dsw-alias-bg-layer-2); }
+      .ac-page .ac-toggle[aria-checked='true'] { background: var(--dsw-alias-button-primary-fill); border-color: var(--dsw-alias-button-primary-fill); }
+      .ac-toggle-knob { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: var(--dsw-alias-bg-base); transition: transform var(--ds-transition-duration-fast) var(--ds-ease-in-out); }
+      .ac-toggle[aria-checked='true'] .ac-toggle-knob { transform: translateX(16px); }
+      @media (max-width: 620px) {
+        .ac-page { padding: 16px; }
+        .ac-hero { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 16px; }
+        .ac-link-map { justify-content: flex-start; }
+        .ac-head { align-items: flex-start; }
+        .ac-section { padding: 14px; }
+        .ac-row { grid-template-columns: minmax(0, 1fr); }
+        .ac-account-card { grid-template-columns: auto minmax(0, 1fr); }
+        .ac-account-actions { grid-column: 1 / -1; justify-content: flex-start; }
+        .ac-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .ac-page .ac-tabs > button { padding: 4px 6px; font-size: 13px; }
+        .ac-actions { justify-content: flex-start; }
+      }
+      @media (prefers-reduced-motion: reduce) { .ac-page * { animation: none !important; transition: none !important; } }
+    `
 
     function fault(message, code) {
       return Object.assign(new Error(message || ''), { code: code || '' })
@@ -589,6 +704,34 @@ window.__ModuleLoader__.load({
     }
     function ErrorLine(props) { return props.children ? h('p', { className: 'ac-error', role: 'alert' }, props.children) : null }
 
+    /** Bordered section panel: heading, optional note, then content. */
+    function Section({ title, note, actions, children }) {
+      return h('section', { className: 'ac-section' },
+        h('div', { className: 'ac-section-head' }, h('h3', null, title), actions ?? null),
+        note ? h('p', { className: 'ac-muted' }, note) : null,
+        children)
+    }
+
+    /** Two-column setting row: label and hint left, control right. */
+    function Row({ label, hint, children }) {
+      return h('div', { className: 'ac-row' },
+        h('div', null, h('div', { className: 'ac-row-label' }, label), hint ? h('p', { className: 'ac-muted ac-row-hint' }, hint) : null),
+        h('div', null, children))
+    }
+
+    /** Labelled field with 14px top spacing. */
+    function Field({ id, label, children }) {
+      return h('div', { className: 'ac-field' }, h('label', { htmlFor: id }, label), children)
+    }
+
+    /** Feedback strip: tone drives the colour, a close button clears it. */
+    function FeedbackStrip({ tone, children, onDismiss }) {
+      if (!children) return null
+      return h('div', { className: 'ac-feedback', 'data-tone': tone, role: 'status' },
+        h('span', null, children),
+        onDismiss ? h('button', { type: 'button', onClick: onDismiss, 'aria-label': 'Dismiss' }, '×') : null)
+    }
+
     /**
      * Sliding pill indicator shared by the main tabs and the sign-in methods.
      *
@@ -768,34 +911,45 @@ window.__ModuleLoader__.load({
         if (result && result.url) setUrl(result.url)
       }
 
-      return h('div', { className: 'ac-login', role: 'group', 'aria-labelledby': titleId, ref: mountRef },
-        h('div', { className: 'ac-login-head' },
-          h('h3', { id: titleId, className: 'ac-login-title' }, t('login.title')),
+      const authIndicator = useSlidingIndicator(method === 'sms' ? 0 : 1, 2)
+      return h('div', { className: 'ac-section', ref: mountRef },
+        h('div', { className: 'ac-section-head' },
+          h('h3', { id: titleId }, t('login.title')),
           h(Button, { disabled: busy, onClick: () => setOpen(false) }, t('login.cancel'))),
-        h('div', { className: 'ac-tablist ac-tablist-inline', role: 'tablist', 'aria-label': t('login.title') },
-          h('button', { type: 'button', role: 'tab', className: 'ac-tab' + (method === 'sms' ? ' ac-tab-active' : ''), 'aria-selected': method === 'sms', onClick: () => setMethod('sms') }, t('login.tabSms')),
-          h('button', { type: 'button', role: 'tab', className: 'ac-tab' + (method === 'wechat' ? ' ac-tab-active' : ''), 'aria-selected': method === 'wechat', onClick: () => setMethod('wechat') }, t('login.tabWechat'))),
 
-        method === 'sms' ? h('div', { className: 'ac-login-body' },
-          h('label', { className: 'ac-field-row' },
-            h('span', { className: 'ac-field-label' }, t('login.phone')),
-            h('input', { className: 'ac-field', type: 'tel', inputMode: 'numeric', autoComplete: 'tel', maxLength: 11, value: phone, disabled: busy, onChange: event => setPhone(event.target.value.replace(/\D/g, '').slice(0, 11)) })),
-          h('div', { className: 'ac-field-row' },
-            h('label', { className: 'ac-field-label', htmlFor: 'ac-code' }, t('login.code')),
-            h('input', { id: 'ac-code', className: 'ac-field', inputMode: 'numeric', autoComplete: 'one-time-code', maxLength: 8, value: code, disabled: busy, onChange: event => setCode(event.target.value.replace(/\D/g, '').slice(0, 8)) }),
-            h(Button, { disabled: busy || phone.length !== 11, onClick: () => { void sendCode() } }, t(sent ? 'login.resend' : 'login.sendCode'))),
-          captchaNote && captchaNote.enabled ? h('div', { className: 'ac-field-row' },
-            h('span', { className: 'ac-field-label' }, t('login.captcha')),
-            captchaNote.solved ? h('span', { className: 'ac-list-meta' }, t('login.captchaReady')) : h(Button, { disabled: busy, onClick: () => { void solveCaptcha() } }, t('login.captchaSolve'))) : null,
+        // Segmented radio group, not a second tablist: two tablists in one panel
+        // make a screen reader announce two tab contexts.
+        h('div', { className: 'ac-auth-host', ref: authIndicator.hostRef },
+          h('div', { className: 'ac-auth-tabs', role: 'radiogroup', 'aria-label': t('login.title') },
+            authIndicator.node,
+            h('button', { type: 'button', role: 'radio', className: 'ac-auth-option', 'aria-checked': method === 'sms', onClick: () => setMethod('sms') }, t('login.tabSms')),
+            h('button', { type: 'button', role: 'radio', className: 'ac-auth-option', 'aria-checked': method === 'wechat', onClick: () => setMethod('wechat') }, t('login.tabWechat')))),
+
+        method === 'sms' ? h('div', { className: 'ac-auth-panel' },
+          h(Field, { id: 'ac-phone', label: t('login.phone') },
+            h('div', { className: 'ac-input-row' },
+              h('input', { id: 'ac-phone', type: 'tel', inputMode: 'numeric', autoComplete: 'tel', maxLength: 11, value: phone, disabled: busy, onChange: event => setPhone(event.target.value.replace(/\D/g, '').slice(0, 11)) }))),
+          h(Field, { id: 'ac-code', label: t('login.code') },
+            h('div', { className: 'ac-input-row' },
+              h('input', { id: 'ac-code', inputMode: 'numeric', autoComplete: 'one-time-code', maxLength: 8, value: code, disabled: busy, onChange: event => setCode(event.target.value.replace(/\D/g, '').slice(0, 8)) }),
+              h(Button, { disabled: busy || phone.length !== 11, onClick: () => { void sendCode() } }, t(sent ? 'login.resend' : 'login.sendCode')))),
+          captchaNote && captchaNote.enabled
+            ? h(Row, { label: t('login.captcha') },
+              captchaNote.solved
+                ? h('span', { className: 'ac-muted' }, t('login.captchaReady'))
+                : h(Button, { disabled: busy, onClick: () => { void solveCaptcha() } }, t('login.captchaSolve')))
+            : null,
           captchaNote && captchaNote.error ? h(ErrorLine, null, captchaNote.error) : null,
-          h(Button, { primary: true, disabled: busy || phone.length !== 11 || code.length < 4, onClick: () => { void submit() } }, t(busy ? 'login.working' : 'login.submit'))
-        ) : h('div', { className: 'ac-login-body' },
-          h('p', { className: 'ac-help' }, t('login.wechatHint')),
+          h('div', { className: 'ac-actions' },
+            h(Button, { primary: true, disabled: busy || phone.length !== 11 || code.length < 4, onClick: () => { void submit() } }, t(busy ? 'login.working' : 'login.submit')))
+        ) : h('div', { className: 'ac-auth-panel' },
+          h('p', { className: 'ac-muted' }, t('login.wechatHint')),
           url
-            ? h('div', { className: 'ac-login-url' },
+            ? h('div', { className: 'ac-input-row' },
               h('a', { className: 'ac-link', href: url, target: '_blank', rel: 'noreferrer noopener' }, t('login.openWechat')),
               h(Button, { onClick: () => { void store.refresh() } }, t('login.checkAgain')))
-            : h(Button, { primary: true, disabled: busy, onClick: () => { void startWechat() } }, t('login.startWechat'))
+            : h('div', { className: 'ac-actions' },
+              h(Button, { primary: true, disabled: busy, onClick: () => { void startWechat() } }, t('login.startWechat')))
         )
       )
     }
@@ -915,10 +1069,12 @@ window.__ModuleLoader__.load({
               const testing = state.action === 'test' && runningModel === model.id
               const rowResult = result && result.model === model.id ? result : null
               return h('tr', { key: model.id },
-                h('td', null, h('div', { className: 'ac-model-name' }, model.name || model.id),
+                h('td', null,
+                  h('div', { className: 'ac-model-name' }, model.name || model.id),
+                  h('div', { className: 'ac-model-id' }, model.id),
                   h('div', { className: 'ac-muted' }, t('models.cost', { factor: typeof model.creditCostFactor === 'number' ? model.creditCostFactor : '—' }) + (model.reasoning ? ' · ' + t('models.reasoning') : ''))),
                 h('td', null, h(Switch, { label: t('models.enableLabel', { model: model.name || model.id }), checked: enabledNow, disabled, onChange: value => update('disabledModels', toggleId(draft.disabledModels, model.id, value)) })),
-                h('td', null, model.supportsImage ? h(Switch, { label: t('models.imageLabel', { model: model.name || model.id }), checked: !draft.imageDisabledModels.includes(model.id), disabled, onChange: value => update('imageDisabledModels', toggleId(draft.imageDisabledModels, model.id, value)) }) : h('span', { className: 'ac-muted' }, t('models.noImages'))),
+                h('td', { className: 'ac-input-types' }, model.supportsImage ? h(Switch, { label: t('models.imageLabel', { model: model.name || model.id }), checked: !draft.imageDisabledModels.includes(model.id), disabled, onChange: value => update('imageDisabledModels', toggleId(draft.imageDisabledModels, model.id, value)) }) : h('span', { className: 'ac-muted' }, t('models.noImages'))),
                 h('td', null, h('input', {
                   type: 'number', className: 'ac-field ac-context', min: 8192, max: 2097152, step: 1, inputMode: 'numeric',
                   'aria-label': t('models.contextLabel', { model: model.name || model.id }), 'aria-describedby': helpId,
@@ -1002,24 +1158,26 @@ window.__ModuleLoader__.load({
       const indicator = useSlidingIndicator(index, tabs.length)
       const move = step => onSelect(tabs[(index + step + tabs.length) % tabs.length].id)
       return h('div', { className: 'ac-tabs-host', ref: indicator.hostRef },
-        h('div', { className: 'ac-tabs', role: 'tablist', 'aria-label': t('section.label') },
-          indicator.node,
-          tabs.map(tab => h('button', {
-            key: tab.id,
-            type: 'button',
-            role: 'tab',
-            id: `${baseId}-${tab.id}-tab`,
-            'aria-selected': tab.id === active,
-            'aria-controls': `${baseId}-${tab.id}-panel`,
-            tabIndex: tab.id === active ? 0 : -1,
-            onClick: () => onSelect(tab.id),
-            onKeyDown: event => {
-              if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); move(1) }
-              else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); move(-1) }
-              else if (event.key === 'Home') { event.preventDefault(); onSelect(tabs[0].id) }
-              else if (event.key === 'End') { event.preventDefault(); onSelect(tabs[tabs.length - 1].id) }
-            },
-          }, tab.label(t)))),
+        h('div', { className: 'ac-tabs-root' },
+          h('div', { className: 'ac-tabs', role: 'tablist', 'aria-label': t('section.label') },
+            indicator.node,
+            tabs.map(tab => h('button', {
+              key: tab.id,
+              type: 'button',
+              role: 'tab',
+              className: 'ac-tab',
+              id: `${baseId}-${tab.id}-tab`,
+              'aria-selected': tab.id === active,
+              'aria-controls': `${baseId}-${tab.id}-panel`,
+              tabIndex: tab.id === active ? 0 : -1,
+              onClick: () => onSelect(tab.id),
+              onKeyDown: event => {
+                if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); move(1) }
+                else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); move(-1) }
+                else if (event.key === 'Home') { event.preventDefault(); onSelect(tabs[0].id) }
+                else if (event.key === 'End') { event.preventDefault(); onSelect(tabs[tabs.length - 1].id) }
+              },
+            }, tab.label(t))))),
         tabs.map(tab => h('div', {
           key: tab.id,
           role: 'tabpanel',
@@ -1038,27 +1196,35 @@ window.__ModuleLoader__.load({
       const usable = balanceUsable(state, Date.now())
       const total = usable && wallet ? formatNumber(wallet.total, language) : '—'
       const wallets = usable && wallet && Array.isArray(wallet.visible) ? wallet.visible : []
-      return h('div', { className: 'ac-stack' },
-        h('div', { className: 'ac-usage-head' },
-          h('span', { className: 'ac-usage-total' }, total),
-          h('span', { className: 'ac-usage-unit' }, t('credits.title')),
-          h('span', { className: 'ac-usage-meta' },
-            snapshot.walletUpdatedAt
-              ? t('credits.updated', { time: formatTime(snapshot.walletUpdatedAt, language) })
-              : t('credits.unknown'))
-        ),
-        snapshot.walletStale ? h('p', { className: 'ac-warn' }, t('credits.stale')) : null,
-        snapshot.walletError ? h(ErrorLine, null, t('credits.error', { error: snapshot.walletError })) : null,
-        wallets.length
-          ? h('dl', { className: 'ac-wallets' }, wallets.map((entry, position) => h(React.Fragment, { key: String(entry.type) + '-' + position },
+      const updated = snapshot.walletUpdatedAt
+        ? t('credits.updated', { time: formatTime(snapshot.walletUpdatedAt, language) })
+        : t('credits.unknown')
+      return h(React.Fragment, null,
+        h(Section, { title: t('credits.title'), note: updated },
+          h('div', { className: 'ac-stats' },
+            h('div', { className: 'ac-stat' },
+              h('strong', null, total),
+              h('span', { className: 'ac-muted' }, t('credits.total'))),
+            h('div', { className: 'ac-stat' },
+              h('strong', null, String(wallets.length)),
+              h('span', { className: 'ac-muted' }, t('credits.title'))),
+            h('div', { className: 'ac-stat' },
+              h('strong', null, wallet && wallet.hasSubscription ? t('credits.subscription') : '—'),
+              h('span', { className: 'ac-muted' }, t('credits.subscription')))),
+          snapshot.walletStale ? h('p', { className: 'ac-warn' }, t('credits.stale')) : null,
+          snapshot.walletError ? h(ErrorLine, null, t('credits.error', { error: snapshot.walletError })) : null,
+          wallets.length
+            ? h('dl', { className: 'ac-wallets' }, wallets.map((entry, position) => h(React.Fragment, { key: String(entry.type) + '-' + position },
             h('dt', null, entry.name || entry.type || '—'),
             h('dd', null, entry.view || formatNumber(entry.balance, language)))))
-          : h('p', { className: 'ac-muted' }, t('credits.empty')),
-        wallet && wallet.hasSubscription ? h('p', { className: 'ac-muted' }, t('credits.subscription')) : null,
+          : h('p', { className: 'ac-muted' }, t('credits.empty'))),
         snapshot.lastFailure
-          ? h(ErrorLine, null, t('connection.lastFailure', { model: snapshot.lastFailure.model || '—', message: snapshot.lastFailure.message }))
+          ? h(Section, { title: t('connection.lastFailure', { model: snapshot.lastFailure.model || '—', message: '' }) },
+            h(ErrorLine, null, snapshot.lastFailure.message))
           : null,
-        snapshot.lastFailover ? h('p', { className: 'ac-muted' }, t('connection.failover', snapshot.lastFailover)) : null
+        snapshot.lastFailover
+          ? h(Section, { title: t('connection.failover', snapshot.lastFailover) })
+          : null
       )
     }
 
