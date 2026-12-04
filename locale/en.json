@@ -128,6 +128,9 @@
     "login.startWechat": "Get WeChat link",
     "login.openWechat": "Open authorisation page",
     "login.checkAgain": "Done, refresh",
-    "loginDone": "Signed in"
+    "loginDone": "Signed in",
+    "link.account": "Account",
+    "link.gateway": "Gateway",
+    "link.models": "Models"
   }
 }

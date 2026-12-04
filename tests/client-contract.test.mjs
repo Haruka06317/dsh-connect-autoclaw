@@ -440,7 +440,8 @@ test('styles, accessible dialog and artwork have structural safeguards', () => {
     .filter(name => /(?:color|bg|background|stroke|fill|border|state|label|shadow|scrim)/i.test(name))
   assert.ok(colourVars.length > 0, 'the stylesheet should use theme colour tokens')
   assert.ok(colourVars.every(name => name.startsWith('--dsw-')), `non-theme colour token: ${colourVars.find(n => !n.startsWith('--dsw-'))}`)
-  assert.ok([...css.matchAll(/var\((--[^),]+)/g)].every(match => match[1].startsWith('--dsw-')))
+  assert.ok([...css.matchAll(/var\((--[^),]+)/g)].every(match => /^--(?:dsw|dsh|ds)-/.test(match[1])),
+    'every custom property must come from the host theme')
   assert.ok(!/(?:#[0-9a-f]{3,8}\b|rgba?\(|hsla?\()/i.test(css))
   // The design bans disclosure widgets in this page: everything a tab shows is
   // visible at once. A `details` here would silently reintroduce the collapse.

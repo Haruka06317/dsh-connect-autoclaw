@@ -139,7 +139,10 @@ window.__ModuleLoader__.load({
     "login.startWechat": "Get WeChat link",
     "login.openWechat": "Open authorisation page",
     "login.checkAgain": "Done, refresh",
-    "loginDone": "Signed in"
+    "loginDone": "Signed in",
+    "link.account": "Account",
+    "link.gateway": "Gateway",
+    "link.models": "Models"
   },
   "zh": {
     "title": "AutoClaw",
@@ -266,11 +269,14 @@ window.__ModuleLoader__.load({
     "login.startWechat": "获取微信登录链接",
     "login.openWechat": "打开微信授权页",
     "login.checkAgain": "我已完成，刷新",
-    "loginDone": "登录成功"
+    "loginDone": "登录成功",
+    "link.account": "账号",
+    "link.gateway": "网关",
+    "link.models": "模型"
   }
 }
 
-    const CSS = `.ac-page{display:flex;flex-direction:column;gap:14px;width:100%;max-width:760px;min-width:0;box-sizing:border-box;font-variant-numeric:tabular-nums}.ac-card{border:.5px solid var(--dsw-alias-settings-card-stroke);border-radius:var(--dsw-radius-lg);background:var(--dsw-alias-settings-card-fill);box-sizing:border-box;width:100%;min-width:0}.ac-card-head{display:flex;align-items:flex-start;gap:16px;padding:16px 18px 14px}.ac-card-headtext{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}.ac-card-name{margin:0;color:var(--dsw-alias-label-primary);font-size:15px;font-weight:600;line-height:22px;letter-spacing:-.01em}.ac-card-desc{margin:0;color:var(--dsw-alias-label-tertiary);font-size:13px;line-height:20px}.ac-card-headactions{display:inline-flex;align-items:center;gap:10px;flex:none;padding-top:2px}.ac-card-body{border-top:.5px solid var(--dsw-alias-border-l2);margin:0 18px;padding:0 0 18px;min-width:0}.ac-tabs{margin-top:14px;min-width:0}.ac-tablist{display:flex;gap:2px;border-bottom:.5px solid var(--dsw-alias-border-l2);margin-bottom:16px;overflow-x:auto;scrollbar-width:none}.ac-tablist::-webkit-scrollbar{display:none}.ac-tablist-inline{margin-bottom:12px}.ac-tab{appearance:none;font:inherit;cursor:pointer;border:none;background:transparent;color:var(--dsw-alias-label-tertiary);padding:7px 11px;font-size:13px;line-height:20px;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-.5px;transition:color .12s ease}.ac-tab:hover{color:var(--dsw-alias-label-primary)}.ac-tab-active{color:var(--dsw-alias-label-primary);font-weight:600;border-bottom-color:var(--dsw-alias-button-primary-fill)}.ac-tab:focus-visible{outline:2px solid var(--dsw-alias-button-primary-fill);outline-offset:-2px;border-radius:var(--dsw-radius-sm)}.ac-tabpanel{padding-top:0;min-width:0}.ac-tabpanel[hidden]{display:none}.ac-section{padding-top:16px;border-top:.5px solid var(--dsw-alias-border-l2);margin-top:16px;min-width:0}.ac-section:first-child{padding-top:0;border-top:none;margin-top:0}.ac-section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}.ac-section-title{margin:0;color:var(--dsw-alias-label-primary);font-size:13px;font-weight:600;line-height:20px}.ac-list{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}.ac-list-row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:.5px solid var(--dsw-alias-border-l1);min-width:0;flex-wrap:wrap}.ac-list-row:last-child{border-bottom:none}.ac-list-main{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.ac-list-name{color:var(--dsw-alias-label-primary);font-size:13px;line-height:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ac-list-meta{color:var(--dsw-alias-label-tertiary);font-size:12px;line-height:18px}.ac-list-side{display:inline-flex;align-items:center;gap:10px;flex:none}.ac-login-entry{display:flex;justify-content:flex-start;margin-top:14px}.ac-login{border:.5px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-md);padding:14px 16px;margin-top:14px;min-width:0}.ac-login-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}.ac-login-title{margin:0;color:var(--dsw-alias-label-primary);font-size:13px;font-weight:600;line-height:20px}.ac-login-body{display:flex;flex-direction:column;gap:10px;min-width:0}.ac-login-url{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.ac-link{color:var(--dsw-alias-button-primary-fill);font-size:13px;line-height:20px;text-decoration:underline;text-underline-offset:2px}.ac-field-row{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}.ac-field-label{color:var(--dsw-alias-label-secondary);font-size:13px;line-height:20px;min-width:64px;flex:none}.ac-usage-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}.ac-usage-total{color:var(--dsw-alias-label-primary);font-size:24px;font-weight:600;line-height:32px;letter-spacing:-.02em}.ac-usage-unit{color:var(--dsw-alias-label-tertiary);font-size:13px;line-height:20px}.ac-usage-meta{color:var(--dsw-alias-label-tertiary);font-size:12px;line-height:18px;margin-left:auto}.ac-head{justify-content:space-between}.ac-row{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;min-width:0}.ac-actions{display:flex;gap:8px;flex-wrap:wrap}.ac-title{margin:0;color:var(--dsw-alias-label-primary);font-size:15px;font-weight:600;line-height:22px}.ac-stack{display:flex;flex-direction:column;gap:10px;min-width:0}.ac-muted{color:var(--dsw-alias-label-tertiary);margin:0;font-size:12px;line-height:18px}.ac-help{color:var(--dsw-alias-label-tertiary);margin:0;font-size:12px;line-height:18px}.ac-error{color:var(--dsw-alias-state-error-primary);margin:0;font-size:12px;line-height:18px}.ac-warn{color:var(--dsw-alias-state-warn-label);margin:0;font-size:12px;line-height:18px}.ac-success{color:var(--dsw-alias-state-success-primary);margin:0;font-size:12px;line-height:18px}.ac-tag{display:inline-flex;align-items:center;gap:6px;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:18px}.ac-dot{width:6px;height:6px;border-radius:50%;flex:none;background:var(--dsw-alias-label-tertiary)}.ac-tag[data-state=connected] .ac-dot{background:var(--dsw-alias-state-success-primary)}.ac-tag[data-state=expired] .ac-dot,.ac-tag[data-state=unavailable] .ac-dot{background:var(--dsw-alias-state-warn-label)}.ac-button,.ac-badge{font:inherit;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:6px;border:.5px solid var(--dsw-alias-border-l3);border-radius:var(--dsw-radius-sm);background:transparent;color:var(--dsw-alias-label-primary);padding:4px 10px;min-height:28px;cursor:pointer;transition:background .12s ease,opacity .12s ease}.ac-button-primary{border-color:transparent;background:var(--dsw-alias-button-primary-fill);color:var(--dsw-alias-label-primary-foreground)}.ac-button:disabled{opacity:.45;cursor:default}.ac-button:hover:not(:disabled),.ac-badge:hover{background:var(--dsw-alias-interactive-bg-hover)}.ac-button-primary:hover:not(:disabled){background:var(--dsw-alias-button-primary-hover)}.ac-button:focus-visible,.ac-badge:focus-visible{outline:2px solid var(--dsw-alias-button-primary-fill);outline-offset:1px}.ac-field{font:inherit;box-sizing:border-box;border:.5px solid var(--dsw-alias-border-l3);border-radius:var(--dsw-radius-sm);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);padding:4px 9px;min-height:28px;min-width:0;max-width:100%}.ac-field:disabled{opacity:.55}.ac-field:focus-visible{outline:2px solid var(--dsw-alias-button-primary-fill);outline-offset:-1px;border-color:transparent}.ac-field::placeholder{color:var(--dsw-alias-label-tertiary)}.ac-switch{appearance:auto;width:16px;height:16px;margin:0;accent-color:var(--dsw-alias-button-primary-fill);cursor:pointer;flex:none}.ac-switch:focus-visible{outline:2px solid var(--dsw-alias-button-primary-fill);outline-offset:2px}.ac-select{min-width:130px}.ac-context{width:110px}.ac-interval{width:84px}.ac-check{display:flex;align-items:center;gap:9px;color:var(--dsw-alias-label-primary);font-size:13px;line-height:20px;cursor:pointer;padding:5px 0}.ac-credit-total{color:var(--dsw-alias-label-primary);font-size:15px;font-weight:600}.ac-wallets{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:0;font-size:12px;line-height:18px}.ac-wallets dt{color:var(--dsw-alias-label-tertiary)}.ac-wallets dd{margin:0;color:var(--dsw-alias-label-primary);text-align:right}.ac-table-wrap{overflow-x:auto;min-width:0}.ac-table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}.ac-table th{color:var(--dsw-alias-label-tertiary);font-weight:500;padding:6px 8px;border-bottom:.5px solid var(--dsw-alias-border-l2);white-space:nowrap}.ac-table td{padding:7px 8px;border-bottom:.5px solid var(--dsw-alias-border-l1);vertical-align:middle}.ac-table tr:last-child td{border-bottom:none}.ac-model-name{color:var(--dsw-alias-label-primary);font-weight:500}.ac-test-cell{white-space:nowrap}.ac-test-latency{color:var(--dsw-alias-label-tertiary);font-size:11px}.ac-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:.5px solid var(--dsw-alias-border-l2);margin-top:16px;padding-top:14px}.ac-reply{margin:0;white-space:pre-wrap;word-break:break-word;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:18px;max-height:200px;overflow:auto}.ac-dock-entry{display:inline-flex;align-items:center;gap:6px}.ac-captcha-mount{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483647}.ac-dialog{border:.5px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-lg);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);padding:18px;max-width:420px;width:calc(100vw - 32px);box-shadow:var(--dsw-elevation-prominent)}.ac-dialog::backdrop{background:var(--dsw-alias-bg-scrim, var(--dsw-alias-bg-layer-1))}.ac-page ::selection{background:var(--dsw-alias-button-primary-fill);color:var(--dsw-alias-label-primary-foreground)}.ac-page :focus-visible{outline-offset:2px}`
+    const CSS = `.ac-page{box-sizing:border-box;width:100%;max-width:980px;margin:0 auto;padding:24px;color:var(--dsw-alias-label-primary);font:inherit;font-size:13px;line-height:1.6;font-variant-numeric:tabular-nums}.ac-page *{box-sizing:border-box}.ac-page ::selection{color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-2)}.ac-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:20px;border:.5px solid var(--dsw-alias-settings-card-stroke);border-radius:var(--dsw-radius-panel,12px);background:var(--dsw-alias-bg-layer-1);box-shadow:var(--dsw-shadow-lv1)}.ac-head,.ac-section-head,.ac-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.ac-head{justify-content:space-between}.ac-page h2{margin:0;font-size:20px;line-height:28px;font-weight:600;text-wrap:balance}.ac-page h3{margin:0;font-size:14px;font-weight:600}.ac-page p{margin:6px 0 0}.ac-muted{color:var(--dsw-alias-label-secondary);font-size:12px;margin:0}.ac-help{color:var(--dsw-alias-label-secondary);font-size:12px;margin:6px 0 0}.ac-error{color:var(--dsw-alias-state-error-primary);font-size:12px;margin:6px 0 0}.ac-warn{color:var(--dsw-alias-state-warn-primary);font-size:12px;margin:6px 0 0}.ac-success{color:var(--dsw-alias-state-success-primary);font-size:12px;margin:6px 0 0}.ac-status{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border:.5px solid var(--dsw-alias-border-l2);border-radius:999px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);font-size:12px;white-space:nowrap}.ac-status::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor}.ac-status[data-state=connected]{color:var(--dsw-alias-state-success-primary)}.ac-status[data-state=expired],.ac-status[data-state=unavailable]{color:var(--dsw-alias-state-warn-primary)}.ac-link-map{display:flex;align-items:center;justify-content:flex-end}.ac-link-node{display:grid;justify-items:center;gap:7px;color:var(--dsw-alias-label-secondary);font-size:11px;white-space:nowrap}.ac-link-dot{width:11px;height:11px;border:2px solid var(--dsw-alias-border-l3);border-radius:50%;background:var(--dsw-alias-bg-base)}.ac-link-node:first-child .ac-link-dot{border-color:var(--dsw-alias-brand-primary);background:var(--dsw-alias-brand-primary)}.ac-link-line{width:34px;height:1px;margin-bottom:21px;background:var(--dsw-alias-border-l3)}.ac-tabs-host{position:relative;margin-top:16px}.ac-page .ac-tabs{position:relative;display:flex;align-items:stretch;gap:2px;width:100%;padding:4px;border:.5px solid var(--dsw-alias-border-l2);border-radius:999px;background:var(--dsw-alias-bg-layer-2)}.ac-page .ac-tabs>button{position:relative;z-index:1;flex:1 1 0;min-width:0;min-height:32px;padding:4px 10px;border:0;border-radius:999px;background:transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:13px;text-align:center;white-space:nowrap;cursor:pointer;transition:color var(--ds-transition-duration-fast,120ms) var(--ds-ease-in-out,ease)}.ac-page .ac-tabs>button:hover{color:var(--dsw-alias-label-primary);background:transparent}.ac-page .ac-tabs>button[aria-selected=true]{color:var(--dsw-alias-label-primary);font-weight:600}.ac-slide-indicator{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:var(--dsw-alias-bg-base);box-shadow:var(--dsw-shadow-lv1);pointer-events:none;transition:transform var(--ds-transition-duration-fast,120ms) var(--ds-ease-in-out,ease),width var(--ds-transition-duration-fast,120ms) var(--ds-ease-in-out,ease),opacity var(--ds-transition-duration-fast,120ms) var(--ds-ease-in-out,ease)}.ac-panel[hidden]{display:none}.ac-section{margin-top:16px;padding:18px;border:.5px solid var(--dsw-alias-settings-card-stroke);border-radius:var(--dsw-radius-xl,12px);background:var(--dsw-alias-bg-layer-1);box-shadow:var(--dsw-shadow-lv1)}.ac-section-head{justify-content:space-between}.ac-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,280px);gap:8px 16px;align-items:center;padding:12px 0;border-bottom:.5px solid var(--dsw-alias-settings-card-stroke)}.ac-row:last-child{border-bottom:0}.ac-row-label{color:var(--dsw-alias-label-primary)}.ac-row-hint{margin-top:2px}.ac-field{margin-top:14px}.ac-field label,.ac-control-label{display:block;margin-bottom:5px;color:var(--dsw-alias-label-secondary)}.ac-input-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.ac-page input,.ac-page select{width:100%;min-width:0;min-height:34px;padding:6px 10px;border:.5px solid var(--dsw-alias-border-l3);border-radius:var(--dsw-radius-md,6px);background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);caret-color:var(--dsw-alias-brand-primary);font:inherit}.ac-page input::placeholder{color:var(--dsw-alias-label-secondary);opacity:1}.ac-page button{min-height:32px;padding:5px 12px;border:.5px solid var(--dsw-alias-border-l3);border-radius:var(--dsw-radius-md,6px);background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font:inherit;white-space:nowrap;cursor:pointer;transition:background var(--ds-transition-duration-fast,120ms) var(--ds-ease-in-out,ease),border-color var(--ds-transition-duration-fast,120ms) var(--ds-ease-in-out,ease),color var(--ds-transition-duration-fast,120ms) var(--ds-ease-in-out,ease)}.ac-page button:hover:not(:disabled){background:var(--dsw-alias-interactive-bg-hover)}.ac-page button:disabled,.ac-page input:disabled,.ac-page select:disabled{opacity:.55;cursor:default}.ac-page :is(input,select,button):focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}.ac-page button.ac-primary{color:var(--dsw-alias-label-primary-inverted);background:var(--dsw-alias-button-primary-fill);border-color:var(--dsw-alias-button-primary-fill)}.ac-page button.ac-primary:hover:not(:disabled){background:var(--dsw-alias-button-primary-hover)}.ac-page button.ac-danger{color:var(--dsw-alias-state-error-primary);border-color:var(--dsw-alias-state-error-primary)}.ac-actions{justify-content:flex-end;margin-top:16px}.ac-page .ac-toggle{position:relative;width:38px;min-height:22px;height:22px;padding:0;border-radius:999px;background:var(--dsw-alias-bg-layer-2);flex:none}.ac-page .ac-toggle[aria-checked=true]{background:var(--dsw-alias-button-primary-fill);border-color:var(--dsw-alias-button-primary-fill)}.ac-toggle-knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--dsw-alias-bg-base);transition:transform var(--ds-transition-duration-fast,120ms) var(--ds-ease-in-out,ease)}.ac-toggle[aria-checked=true] .ac-toggle-knob{transform:translateX(16px)}.ac-page .ac-feedback{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;margin-top:12px;padding:10px 12px;border:.5px solid var(--dsw-alias-settings-card-stroke);border-radius:var(--dsw-radius-md,6px);background:var(--dsw-alias-bg-layer-1);overflow-wrap:anywhere}.ac-feedback[data-tone=error]{color:var(--dsw-alias-state-error-primary)}.ac-feedback[data-tone=ok]{color:var(--dsw-alias-state-success-primary)}.ac-auth-host{position:relative;margin-top:14px}.ac-page .ac-auth-tabs{position:relative;display:flex;align-items:stretch;gap:2px;width:100%;padding:4px;border:.5px solid var(--dsw-alias-border-l3);border-radius:999px;background:var(--dsw-alias-bg-layer-2)}.ac-page .ac-auth-tabs>button{position:relative;z-index:1;flex:1 1 0;min-width:0;min-height:30px;padding:3px 10px;border:0;border-radius:999px;background:transparent;color:var(--dsw-alias-label-secondary);text-align:center}.ac-page .ac-auth-tabs>button:hover{background:transparent}.ac-page .ac-auth-tabs>button[aria-checked=true]{color:var(--dsw-alias-label-primary);font-weight:600}.ac-auth-panel{padding-top:12px}.ac-accounts{display:grid;gap:10px;margin-top:12px}.ac-account-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 12px;align-items:start;padding:12px;border:.5px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-md,6px);background:var(--dsw-alias-bg-base)}.ac-account-card[data-active=true]{border-color:var(--dsw-alias-brand-primary)}.ac-account-avatar{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);font-size:13px;font-weight:600}.ac-account-card[data-active=true] .ac-account-avatar{background:var(--dsw-alias-button-primary-fill);color:var(--dsw-alias-label-primary-inverted)}.ac-account-name{font-size:13px;overflow-wrap:anywhere}.ac-account-meta{margin-top:2px;color:var(--dsw-alias-label-secondary);font-size:12px}.ac-account-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ac-badge{display:inline-flex;align-items:center;gap:5px;padding:1px 8px;border:.5px solid var(--dsw-alias-border-l2);border-radius:999px;color:var(--dsw-alias-label-secondary);font-size:11px;white-space:nowrap}.ac-badge[data-tone=active]{border-color:var(--dsw-alias-brand-primary);color:var(--dsw-alias-label-primary)}.ac-badge[data-tone=warn]{color:var(--dsw-alias-state-warn-primary)}.ac-account-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.ac-accounts-empty{display:grid;justify-items:center;gap:6px;margin-top:12px;padding:20px 16px;border:.5px dashed var(--dsw-alias-border-l3);border-radius:var(--dsw-radius-md,6px);color:var(--dsw-alias-label-secondary);text-align:center}.ac-table-wrap{margin-top:12px;overflow-x:auto}.ac-page .ac-table-wrap:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}.ac-page table{width:max-content;min-width:100%;border-collapse:collapse;text-align:left;font-size:12px}.ac-page th{padding:8px 10px 8px 0;color:var(--dsw-alias-label-secondary);font-weight:500;white-space:nowrap}.ac-page td{padding:10px 10px 10px 0;border-top:.5px solid var(--dsw-alias-settings-card-stroke);vertical-align:middle}.ac-page :is(th,td):last-child{padding-right:0}.ac-model-name{font-size:13px;white-space:nowrap}.ac-model-id{color:var(--dsw-alias-label-tertiary);font-family:var(--dsh-font-family-code-default);font-size:11px;overflow-wrap:anywhere}.ac-input-types{white-space:nowrap}.ac-context{min-width:110px}.ac-interval{min-width:84px}.ac-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:12px}.ac-stat{padding:10px 0;border-top:.5px solid var(--dsw-alias-settings-card-stroke)}.ac-stat strong{display:block;font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}.ac-wallets{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:12px 0 0;font-size:12px;line-height:18px}.ac-wallets dt{color:var(--dsw-alias-label-secondary)}.ac-wallets dd{margin:0;color:var(--dsw-alias-label-primary);text-align:right;font-variant-numeric:tabular-nums}.ac-dialog{border:.5px solid var(--dsw-alias-border-l2);border-radius:var(--dsw-radius-xl,12px);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);padding:18px;max-width:420px;width:calc(100vw - 32px);box-shadow:var(--dsw-shadow-lv2)}.ac-dialog::backdrop{background:var(--dsw-alias-bg-scrim,var(--dsw-alias-bg-layer-1))}.ac-reply{margin:0;white-space:pre-wrap;word-break:break-word;color:var(--dsw-alias-label-secondary);font-size:12px;line-height:18px;max-height:200px;overflow:auto}.ac-test-latency{color:var(--dsw-alias-label-secondary);font-size:11px}.ac-dock-entry{display:inline-flex;align-items:center;gap:6px}.ac-captcha-mount{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2147483647}@media (max-width:620px){.ac-page{padding:16px}.ac-hero{grid-template-columns:minmax(0,1fr);gap:18px;padding:16px}.ac-link-map{justify-content:flex-start}.ac-head{align-items:flex-start}.ac-section{padding:14px}.ac-row{grid-template-columns:minmax(0,1fr)}.ac-account-card{grid-template-columns:auto minmax(0,1fr)}.ac-account-actions{grid-column:1/-1;justify-content:flex-start}.ac-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.ac-page .ac-tabs>button{padding:4px 6px;font-size:13px}.ac-actions{justify-content:flex-start}}@media (prefers-reduced-motion:reduce){.ac-page *{animation:none!important;transition:none!important}}`
 
     function fault(message, code) {
       return Object.assign(new Error(message || ''), { code: code || '' })
@@ -566,17 +572,76 @@ window.__ModuleLoader__.load({
     }
     function Style() { return h('style', null, CSS) }
     function Button(props) {
-      return h('button', { type: 'button', ...props, className: 'ac-button' + (props.primary ? ' ac-button-primary' : ''), primary: undefined }, props.children)
+      const variant = props.primary ? ' ac-primary' : props.danger ? ' ac-danger' : ''
+      return h('button', { type: 'button', ...props, className: 'ac-button' + variant, primary: undefined, danger: undefined }, props.children)
     }
+    /** 38×22 pill toggle, knob slides 16px. */
     function Switch(props) {
-      return h('input', { type: 'checkbox', role: 'switch', className: 'ac-switch', 'aria-label': props.label, 'aria-checked': props.checked, checked: props.checked, disabled: props.disabled, onChange: event => props.onChange(event.target.checked) })
+      return h('button', {
+        type: 'button',
+        role: 'switch',
+        className: 'ac-toggle',
+        'aria-label': props.label,
+        'aria-checked': props.checked === true,
+        disabled: props.disabled,
+        onClick: () => props.onChange(props.checked !== true),
+      }, h('span', { className: 'ac-toggle-knob', 'aria-hidden': true }))
     }
     function ErrorLine(props) { return props.children ? h('p', { className: 'ac-error', role: 'alert' }, props.children) : null }
+
+    /**
+     * Sliding pill indicator shared by the main tabs and the sign-in methods.
+     *
+     * One absolutely-positioned element moved with `transform`, so the browser
+     * animates it on the compositor instead of repainting every button. Geometry
+     * comes from the rendered list: equal slots derived from its real width,
+     * padding and gap. The indicator stays invisible until the first measurement.
+     */
+    function useSlidingIndicator(index, count) {
+      const host = React.useRef(null)
+      const [geometry, setGeometry] = React.useState(null)
+      const measure = React.useCallback(() => {
+        const node = host.current?.querySelector('[role="tablist"], [role="radiogroup"]')
+        if (!node || count === 0) return
+        const style = getComputedStyle(node)
+        const padding = parseFloat(style.paddingLeft) || 0
+        const gap = parseFloat(style.columnGap) || 0
+        const slot = (node.clientWidth - padding * 2 - gap * (count - 1)) / count
+        setGeometry({ slot, offset: index * (slot + gap) })
+      }, [index, count])
+      React.useEffect(() => {
+        measure()
+        if (typeof ResizeObserver !== 'function' || !host.current) return undefined
+        const observer = new ResizeObserver(measure)
+        observer.observe(host.current)
+        return () => observer.disconnect()
+      }, [measure])
+      return {
+        hostRef: host,
+        node: h('span', {
+          className: 'ac-slide-indicator', 'aria-hidden': true,
+          style: geometry
+            ? { width: `${geometry.slot}px`, transform: `translateX(${geometry.offset}px)`, opacity: 1 }
+            : { width: '0px', opacity: 0 },
+        }),
+      }
+    }
+
+    /** Account → gateway → models map that explains the page's shape at a glance. */
+    function LinkMap({ t }) {
+      const items = ['link.account', 'link.gateway', 'link.models']
+      return h('div', { className: 'ac-link-map', 'aria-label': t('section.label') },
+        items.flatMap((key, index) => [
+          h('span', { className: 'ac-link-node', key }, h('span', { className: 'ac-link-dot', 'aria-hidden': true }), t(key)),
+          ...(index < items.length - 1 ? [h('span', { className: 'ac-link-line', key: 'line-' + index, 'aria-hidden': true })] : []),
+        ]))
+    }
+
     function StatusTag({ state, t }) {
       const snapshot = state.snapshot
       const now = Date.now()
       const status = !snapshot || !fresh(state, now) ? 'unavailable' : expired(snapshot, now) ? 'expired' : connected(state, now) ? 'connected' : snapshot.signedIn ? 'unavailable' : 'signedOut'
-      return h('span', { className: 'ac-tag', 'data-state': status }, h('span', { className: 'ac-dot', 'aria-hidden': true }), t('connection.' + status))
+      return h('span', { className: 'ac-status', 'data-state': status }, t('connection.' + status))
     }
     function AccountStatus({ account, t, language }) {
       if (account.expired || (typeof account.expiresAt === 'number' && account.expiresAt <= Date.now())) return t('account.expired')
@@ -592,34 +657,46 @@ window.__ModuleLoader__.load({
       const busy = state.action !== null
       const preference = snapshot.settings.selectedAccountKey || ''
       const preferredExists = accounts.some(account => account.accountKey === preference)
-      return h('div', { className: 'ac-stack' },
+      return h('div', null,
         h('div', { className: 'ac-row' },
-          h('label', { htmlFor: id }, t('account.label')),
-          h('select', { id, className: 'ac-field ac-select', value: preference, disabled: busy || !snapshot.canSave || !fresh(state, Date.now()), onChange: event => { void store.selectAccount(event.target.value) } },
-            h('option', { value: '' }, t('account.automatic')),
-            !preferredExists && preference ? h('option', { value: preference, disabled: true }, preference + ' · ' + t('account.unavailable')) : null,
-            accounts.map(account => h('option', { key: account.accountKey, value: account.accountKey, disabled: !account.hasCredential || account.expired },
-              (account.label || account.phone || account.accountKey) + ' · ' + AccountStatus({ account, t, language }) + (account.active ? ' · ' + t('account.active') : '')))
-          ),
-          h(Button, { onClick: () => { void store.refresh() }, disabled: busy, title: t('account.addHint') }, t(busy ? 'account.adding' : 'account.add'))
-        ),
-        h('p', { className: 'ac-help' }, t('account.addHint')),
+          h('div', null,
+            h('div', { className: 'ac-row-label' }, t('account.label')),
+            h('p', { className: 'ac-muted ac-row-hint' }, t('account.addHint'))),
+          h('div', { className: 'ac-input-row' },
+            h('select', { id, className: 'ac-field', value: preference, disabled: busy || !snapshot.canSave || !fresh(state, Date.now()), onChange: event => { void store.selectAccount(event.target.value) } },
+              h('option', { value: '' }, t('account.automatic')),
+              !preferredExists && preference ? h('option', { value: preference, disabled: true }, preference + ' · ' + t('account.unavailable')) : null,
+              accounts.map(account => h('option', { key: account.accountKey, value: account.accountKey, disabled: !account.hasCredential || account.expired },
+                (account.label || account.phone || account.accountKey) + ' · ' + AccountStatus({ account, t, language }) + (account.active ? ' · ' + t('account.active') : '')))),
+            h(Button, { onClick: () => { void store.refresh() }, disabled: busy }, t(busy ? 'account.adding' : 'account.add')))),
+
         !snapshot.signedIn || expired(snapshot, Date.now()) ? h('p', { className: 'ac-warn' }, t('connection.loginHint')) : null,
         snapshot.reason ? h('p', { className: 'ac-muted' }, t('connection.reason', { reason: snapshot.reason })) : null,
-        // Flat list: every account is visible at once. No disclosure widget — the
-        // page answers "which account am I on" in one look.
+
+        // Account cards: avatar + identity + state badges + actions. Flat, no
+        // disclosure — the page answers "which account am I on" in one look.
         accounts.length === 0
-          ? h('p', { className: 'ac-muted' }, t('account.none'))
-          : h('ul', { className: 'ac-list', 'aria-label': t('account.list', { count: accounts.length }) },
-            accounts.map(account => h('li', { className: 'ac-list-row', key: account.accountKey },
-              h('div', { className: 'ac-list-main' },
-                h('span', { className: 'ac-list-name' }, account.label || account.phone || account.accountKey),
-                h('span', { className: 'ac-list-meta' }, AccountStatus({ account, t, language }) + (account.active ? ' · ' + t('account.active') : '') + (account.selected ? ' · ' + t('account.selected') : ''))),
-              h('div', { className: 'ac-list-side' },
-                account.expiresAt ? h('span', { className: 'ac-list-meta' }, t('account.expires', { time: formatTime(account.expiresAt, language) })) : null,
-                account.source === 'login' ? h(Button, { onClick: () => { void store.signOut(account.accountKey) }, disabled: busy }, t('login.signOut')) : null),
-              account.error ? h(ErrorLine, null, t('account.error', { account: account.label || account.accountKey, error: account.error })) : null
-            ))),
+          ? h('div', { className: 'ac-accounts-empty' },
+            h('span', null, t('account.none')),
+            h('span', { className: 'ac-muted' }, t('account.addHint')))
+          : h('div', { className: 'ac-accounts', 'aria-label': t('account.list', { count: accounts.length }) },
+            accounts.map(account => {
+              const name = account.label || account.phone || account.accountKey
+              const initial = String(name).replace(/[^A-Za-z0-9\u4e00-\u9fa5]/g, '').slice(0, 1).toUpperCase() || '?'
+              return h('div', { className: 'ac-account-card', key: account.accountKey, 'data-active': account.active === true },
+                h('span', { className: 'ac-account-avatar', 'aria-hidden': true }, initial),
+                h('div', null,
+                  h('div', { className: 'ac-account-name' }, name),
+                  h('div', { className: 'ac-account-meta' },
+                    account.expiresAt ? t('account.expires', { time: formatTime(account.expiresAt, language) }) : AccountStatus({ account, t, language })),
+                  h('div', { className: 'ac-account-badges' },
+                    h('span', { className: 'ac-badge', 'data-tone': account.available ? 'active' : 'warn' }, AccountStatus({ account, t, language })),
+                    account.active ? h('span', { className: 'ac-badge', 'data-tone': 'active' }, t('account.active')) : null,
+                    account.selected ? h('span', { className: 'ac-badge' }, t('account.selected')) : null),
+                  account.error ? h(ErrorLine, null, t('account.error', { account: name, error: account.error })) : null),
+                h('div', { className: 'ac-account-actions' },
+                  account.source === 'login' ? h(Button, { onClick: () => { void store.signOut(account.accountKey) }, disabled: busy }, t('login.signOut')) : null))
+            })),
         h(LoginPanel, { state, store, t })
       )
     }
@@ -915,30 +992,32 @@ window.__ModuleLoader__.load({
       ))
     }
     /**
-     * Tabs: a tablist of buttons over one visible panel each.
+     * Pill tabs with one sliding indicator behind equal-width buttons.
      * Panels stay mounted (`hidden`) so switching away from the settings tab does
      * not throw away a half-typed draft.
      */
     function Tabs({ tabs, active, onSelect, t }) {
       const baseId = React.useId()
-      const index = tabs.findIndex(tab => tab.id === active)
-      return h('div', { className: 'ac-tabs' },
-        h('div', { className: 'ac-tablist', role: 'tablist', 'aria-label': t('section.label') },
+      const index = Math.max(0, tabs.findIndex(tab => tab.id === active))
+      const indicator = useSlidingIndicator(index, tabs.length)
+      const move = step => onSelect(tabs[(index + step + tabs.length) % tabs.length].id)
+      return h('div', { className: 'ac-tabs-host', ref: indicator.hostRef },
+        h('div', { className: 'ac-tabs', role: 'tablist', 'aria-label': t('section.label') },
+          indicator.node,
           tabs.map(tab => h('button', {
             key: tab.id,
             type: 'button',
             role: 'tab',
             id: `${baseId}-${tab.id}-tab`,
-            className: 'ac-tab' + (tab.id === active ? ' ac-tab-active' : ''),
             'aria-selected': tab.id === active,
             'aria-controls': `${baseId}-${tab.id}-panel`,
             tabIndex: tab.id === active ? 0 : -1,
             onClick: () => onSelect(tab.id),
             onKeyDown: event => {
-              if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
-              event.preventDefault()
-              const step = event.key === 'ArrowRight' ? 1 : -1
-              onSelect(tabs[(index + step + tabs.length) % tabs.length].id)
+              if (event.key === 'ArrowRight' || event.key === 'ArrowDown') { event.preventDefault(); move(1) }
+              else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') { event.preventDefault(); move(-1) }
+              else if (event.key === 'Home') { event.preventDefault(); onSelect(tabs[0].id) }
+              else if (event.key === 'End') { event.preventDefault(); onSelect(tabs[tabs.length - 1].id) }
             },
           }, tab.label(t)))),
         tabs.map(tab => h('div', {
@@ -946,7 +1025,7 @@ window.__ModuleLoader__.load({
           role: 'tabpanel',
           id: `${baseId}-${tab.id}-panel`,
           'aria-labelledby': `${baseId}-${tab.id}-tab`,
-          className: 'ac-tabpanel',
+          className: 'ac-panel',
           hidden: tab.id !== active,
         }, tab.render())))
     }
@@ -1072,29 +1151,28 @@ window.__ModuleLoader__.load({
 
       return h('section', { className: 'ac-page', 'aria-label': t('section.label'), 'data-autoclaw-connection': true, 'aria-busy': state.loading || state.action !== null },
         h(Style),
-        h('div', { className: 'ac-card' },
-          h('div', { className: 'ac-card-head' },
-            h('div', { className: 'ac-card-headtext' },
-              h('h2', { className: 'ac-card-name' }, t('title')),
-              h('p', { className: 'ac-card-desc' }, t('description'))),
-            h('div', { className: 'ac-card-headactions' },
-              snapshot ? h(StatusTag, { state, t }) : null,
-              h(Button, { onClick: () => { void store.refresh() }, disabled: state.action !== null }, t(state.action === 'refresh' || (snapshot && snapshot.refreshing) ? 'refreshing' : 'refresh')))
-          ),
-          h('div', { className: 'ac-card-body' },
-            state.loading && !snapshot ? h('p', { className: 'ac-muted', role: 'status' }, t('loading')) : null,
-            state.error && !snapshot ? h(Button, { onClick: () => { void store.load() }, disabled: state.loading }, t('retry')) : null,
-            h(Feedback, { state, t }),
-            !snapshot || snapshot.canSave ? null : h('p', { className: 'ac-warn' }, t('settings.readOnly')),
-            snapshot ? h(Tabs, { tabs, active: tab, onSelect: setTab, t }) : null,
-            draftState ? h('div', { className: 'ac-footer' },
-              h('span', { className: 'ac-muted', role: 'status' }, dirty ? t('unsaved') : ''),
-              h('div', { className: 'ac-actions' },
-                h(Button, { disabled: disabled || !dirty, onClick: reset }, t('reset')),
-                h(Button, { primary: true, disabled: disabled || !dirty, onClick: () => { void save() } }, t(state.action === 'save' ? 'saving' : 'save'))))
-              : null
-          )
-        )
+        // Hero: identity and status on the left, the account→gateway→models map on
+        // the right, so the page's shape reads before any control is touched.
+        h('div', { className: 'ac-hero' },
+          h('div', null,
+            h('div', { className: 'ac-head' },
+              h('h2', null, t('title')),
+              h('div', { className: 'ac-actions', style: { marginTop: 0 } },
+                snapshot ? h(StatusTag, { state, t }) : null,
+                h(Button, { onClick: () => { void store.refresh() }, disabled: state.action !== null }, t(state.action === 'refresh' || (snapshot && snapshot.refreshing) ? 'refreshing' : 'refresh')))),
+            h('p', { className: 'ac-muted' }, t('description'))),
+          h(LinkMap, { t })),
+
+        state.loading && !snapshot ? h('p', { className: 'ac-muted', role: 'status' }, t('loading')) : null,
+        state.error && !snapshot ? h(Button, { onClick: () => { void store.load() }, disabled: state.loading }, t('retry')) : null,
+        h(Feedback, { state, t }),
+        !snapshot || snapshot.canSave ? null : h('p', { className: 'ac-warn' }, t('settings.readOnly')),
+        snapshot ? h(Tabs, { tabs, active: tab, onSelect: setTab, t }) : null,
+        draftState ? h('div', { className: 'ac-actions' },
+          h('span', { className: 'ac-muted', role: 'status' }, dirty ? t('unsaved') : ''),
+          h(Button, { disabled: disabled || !dirty, onClick: reset }, t('reset')),
+          h(Button, { primary: true, disabled: disabled || !dirty, onClick: () => { void save() } }, t(state.action === 'save' ? 'saving' : 'save')))
+          : null
       )
     }
     /** Native dialog top layer escapes the composer's clipping without a second app root. */

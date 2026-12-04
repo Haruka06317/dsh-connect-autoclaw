@@ -293,18 +293,17 @@ test('the settings section body executes and renders accounts, models and prefer
   assert.ok(!text.includes('acct-a,acct-b'), 'account ids were concatenated into one label')
 })
 
-test('the settings section renders a card with a tab strip over four panels', async () => {
+test('the settings section renders a hero with a pill tab strip over four panels', async () => {
   const { registrations, harness } = await mountClient()
   const section = registrations.find(item => item.options.name === 'settings.section')
   const props = await hydrate(section)
   const element = harness.render(() => section.component(props))
 
   const classes = classesOf(element)
-  assert.ok(classes.has('ac-card'), 'expected the bordered card shell')
-  assert.ok(classes.has('ac-card-head'), 'expected the card header')
-  assert.ok(classes.has('ac-card-body'), 'expected the card body')
-  assert.ok(classes.has('ac-tablist'), 'expected a tab strip')
-  assert.ok(classes.has('ac-tab'), 'expected tab buttons')
+  assert.ok(classes.has('ac-hero'), 'expected the hero panel')
+  assert.ok(classes.has('ac-link-map'), 'expected the account→gateway→models map')
+  assert.ok(classes.has('ac-tabs'), 'expected the pill tab strip')
+  assert.ok(classes.has('ac-slide-indicator'), 'expected the sliding indicator')
 
   const tabs = []
   walk(element, node => { if (node.props?.role === 'tab') tabs.push(node) })
@@ -363,12 +362,16 @@ test('the account tab lists accounts flat, with no disclosure widget', async () 
   const panels = []
   walk(element, node => { if (node.props?.role === 'tabpanel') panels.push(node) })
   const accountPanel = panels[0]
-  const list = []
-  walk(accountPanel, node => { if (node.type === 'ul' && String(node.props?.className || '').includes('ac-list')) list.push(node) })
-  assert.equal(list.length, 1, 'the account tab should render one flat list')
-  // Both fixture accounts are visible without expanding anything.
-  const rows = countOf(list[0], node => node.type === 'li')
-  assert.equal(rows, 2, `expected 2 account rows, got ${rows}`)
+  const cards = []
+  walk(accountPanel, node => { if (String(node.props?.className || '').includes('ac-account-card')) cards.push(node) })
+  assert.equal(cards.length, 2, `expected one card per fixture account, got ${cards.length}`)
+  // The active account is marked so the current identity reads at a glance.
+  assert.equal(cards.filter(card => card.props['data-active'] === true).length, 1, 'exactly one card is the active account')
+  // Each card carries an avatar, a name and a state badge.
+  const avatar = countOf(cards[0], node => String(node.props?.className || '').includes('ac-account-avatar'))
+  const badge = countOf(cards[0], node => String(node.props?.className || '').includes('ac-badge'))
+  assert.ok(avatar >= 1, 'the account card is missing its avatar')
+  assert.ok(badge >= 1, 'the account card is missing its state badge')
 })
 
 test('the account tab offers in-panel sign-in', async () => {
@@ -397,9 +400,13 @@ test('the model tab renders a switch per model capability', async () => {
   const section = registrations.find(item => item.options.name === 'settings.section')
   const props = await hydrate(section)
   const element = harness.render(() => section.component(props))
-  const checkboxes = countOf(element, item => item.type === 'input' && String(item.props?.type) === 'checkbox')
-  // Two models × (enabled + images) = 4 switches, plus the preference toggles.
-  assert.ok(checkboxes >= 4, `expected at least 4 switches for 2 models, got ${checkboxes}`)
+  // Switches are 38×22 pills with role="switch", not native checkboxes.
+  const switches = countOf(element, item => item.props?.role === 'switch')
+  assert.ok(switches >= 4, `expected at least 4 switches for 2 models, got ${switches}`)
+  // Each one exposes its state to assistive tech.
+  let withAria = 0
+  walk(element, node => { if (node.props?.role === 'switch' && typeof node.props['aria-checked'] === 'boolean') withAria++ })
+  assert.equal(withAria, switches, 'every switch must report aria-checked')
 })
 
 test('the composer badge renders only in the input position', async () => {
